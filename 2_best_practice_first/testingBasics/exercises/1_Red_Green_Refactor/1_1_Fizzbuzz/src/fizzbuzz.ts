@@ -1,3 +1,3 @@
 export function fizzbuzz(value: number) {
-    return null;
+    return "Fizz";
 }
