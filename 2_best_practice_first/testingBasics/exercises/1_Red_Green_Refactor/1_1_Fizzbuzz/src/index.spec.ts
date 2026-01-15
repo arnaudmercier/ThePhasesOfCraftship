@@ -6,4 +6,8 @@ describe("fizzbuzz", () => {
         expect(fizzbuzz(3)).toBe("Fizz")
     })
 
+    it('should return `Buzz` when value is 5', () => {
+        expect(fizzbuzz(5)).toBe("Buzz")
+    })
+
 });
