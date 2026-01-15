@@ -1,3 +1,6 @@
 export function fizzbuzz(value: number) {
-    return "Fizz";
+    if(value === 3) {
+        return "Fizz";
+    }
+    return 'Buzz';
 }

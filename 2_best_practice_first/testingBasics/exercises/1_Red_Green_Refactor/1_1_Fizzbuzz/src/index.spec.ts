@@ -2,8 +2,9 @@ import {fizzbuzz} from "./fizzbuzz";
 
 describe("fizzbuzz", () => {
 
-    it('should return `Fizz` when value is 3', () => {
-        expect(fizzbuzz(3)).toBe("Fizz")
+    test.each([3, 6, 9])
+    ('should return `Fizz` when value is %i', (value) => {
+        expect(fizzbuzz(value)).toBe("Fizz")
     })
 
     it('should return `Buzz` when value is 5', () => {
