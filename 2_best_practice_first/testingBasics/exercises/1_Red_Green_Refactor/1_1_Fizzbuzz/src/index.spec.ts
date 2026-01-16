@@ -16,4 +16,8 @@ describe("fizzbuzz", () => {
         expect(fizzbuzz(1)).toBe("1")
     })
 
+    it('should return `FizzBuzz` when value is multiple of 3 and multiple of 5', () => {
+        expect(fizzbuzz(15)).toBe("FizzBuzz")
+    })
+
 });
