@@ -3,12 +3,12 @@ import {fizzbuzz} from "./fizzbuzz";
 describe("fizzbuzz", () => {
 
     test.each([3, 6, 9])
-    ('should return `Fizz` when value is %i', (value) => {
+    ('should return `Fizz` when value(%i) is multiple of 3', (value) => {
         expect(fizzbuzz(value)).toBe("Fizz")
     })
 
     test.each([5, 10, 20])
-    ('should return `Buzz` when value is %i', (value) => {
+    ('should return `Buzz` when value(%i) is multiple of 5', (value) => {
         expect(fizzbuzz(value)).toBe("Buzz")
     })
 

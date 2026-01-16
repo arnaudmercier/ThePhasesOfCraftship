@@ -1,10 +1,14 @@
 export function fizzbuzz(value: number): string {
-    if (value % 3 == 0 && value % 5 == 0) {
+    if (isMultipleOf(value, 3) && isMultipleOf(value, 5)) {
         return "FizzBuzz";
-    } else if (value % 3 === 0) {
+    } else if (isMultipleOf(value, 3)) {
         return "Fizz";
-    } else if (value % 5 === 0) {
+    } else if (isMultipleOf(value, 5)) {
         return 'Buzz';
     }
     return value.toString()
+}
+
+function isMultipleOf(dividend: number, divisor: number) {
+    return dividend % divisor == 0;
 }
