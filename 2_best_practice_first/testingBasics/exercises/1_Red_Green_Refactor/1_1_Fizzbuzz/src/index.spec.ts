@@ -7,8 +7,9 @@ describe("fizzbuzz", () => {
         expect(fizzbuzz(value)).toBe("Fizz")
     })
 
-    it('should return `Buzz` when value is 5', () => {
-        expect(fizzbuzz(5)).toBe("Buzz")
+    test.each([5, 10, 20])
+    ('should return `Buzz` when value is %i', (value) => {
+        expect(fizzbuzz(value)).toBe("Buzz")
     })
 
     it('should return `1` when value is 1', () => {
