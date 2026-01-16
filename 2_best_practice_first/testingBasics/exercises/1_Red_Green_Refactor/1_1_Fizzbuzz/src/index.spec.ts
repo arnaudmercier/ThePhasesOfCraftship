@@ -27,4 +27,10 @@ describe("fizzbuzz", () => {
         }).toThrow(RangeError);
     })
 
+    it('should reject value greater than 100', () => {
+        expect(() => {
+            fizzbuzz(101);
+        }).toThrow(RangeError);
+    })
+
 });
