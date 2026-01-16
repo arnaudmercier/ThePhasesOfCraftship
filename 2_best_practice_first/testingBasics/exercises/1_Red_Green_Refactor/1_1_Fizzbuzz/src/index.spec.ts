@@ -21,4 +21,10 @@ describe("fizzbuzz", () => {
         expect(fizzbuzz(15)).toBe("FizzBuzz")
     })
 
+    it('should reject value that are less than 1', () => {
+        expect(() => {
+            fizzbuzz(0);
+        }).toThrow(RangeError);
+    })
+
 });
