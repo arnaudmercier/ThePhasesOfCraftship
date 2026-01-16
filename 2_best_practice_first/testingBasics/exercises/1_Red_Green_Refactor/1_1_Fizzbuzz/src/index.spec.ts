@@ -12,8 +12,9 @@ describe("fizzbuzz", () => {
         expect(fizzbuzz(value)).toBe("Buzz")
     })
 
-    it('should return `1` when value is 1', () => {
-        expect(fizzbuzz(1)).toBe("1")
+    test.each([1, 8, 34])
+    ('should return `%i` as sting when value is not multiple of 3 or 5', (value) => {
+        expect(fizzbuzz(value)).toBe(value.toString())
     })
 
     it('should return `FizzBuzz` when value is multiple of 3 and multiple of 5', () => {
