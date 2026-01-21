@@ -3,6 +3,8 @@ function reverse(value: string) {
 }
 
 export function isPalindrome(word: string) {
-  if (reverse(word).toLowerCase() === word.toLowerCase()) return true;
+  const wordWithoutSpace = word.replace(/\s/g, "");
+  if (reverse(wordWithoutSpace).toLowerCase() === wordWithoutSpace.toLowerCase())
+    return true;
   return false;
 }
