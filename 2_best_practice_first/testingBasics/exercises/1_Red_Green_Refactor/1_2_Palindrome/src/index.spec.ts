@@ -13,11 +13,9 @@
 import { isPalindrome } from "./index";
 
 describe("palindrome checker", () => {
-  it("should return `mom` is a palindrome", () => {
-    expect(isPalindrome("mom")).toBeTruthy();
-  });
-  it("should return `wow` is a palindrome", () => {
-    expect(isPalindrome("wow")).toBeTruthy();
+  it.each(['mom', 'wow'])
+  ("should return `%s` is a palindrome", (word) => {
+    expect(isPalindrome(word)).toBeTruthy();
   });
   it("should return `Mom` is a palindrome regardless of case", () => {
     expect(isPalindrome("Mom")).toBeTruthy();
