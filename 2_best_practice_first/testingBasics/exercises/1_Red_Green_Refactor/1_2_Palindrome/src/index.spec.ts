@@ -16,6 +16,9 @@ describe("palindrome checker", () => {
   it("should return `mom` is a palindrome", () => {
     expect(isPalindrome("mom")).toBeTruthy();
   });
+  it("should return `wow` is a palindrome", () => {
+    expect(isPalindrome("wow")).toBeTruthy();
+  });
   it('should return `Momx` is not a palindrome', () => {
     expect(isPalindrome('Momx')).toBeFalsy();
   })
