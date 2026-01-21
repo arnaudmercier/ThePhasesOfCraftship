@@ -19,7 +19,10 @@ describe("palindrome checker", () => {
   it("should return `wow` is a palindrome", () => {
     expect(isPalindrome("wow")).toBeTruthy();
   });
-  it('should return `Momx` is not a palindrome', () => {
-    expect(isPalindrome('Momx')).toBeFalsy();
-  })
+  it("should return `Mom` is a palindrome regardless of case", () => {
+    expect(isPalindrome("Mom")).toBeTruthy();
+  });
+  it("should return `Momx` is not a palindrome", () => {
+    expect(isPalindrome("Momx")).toBeFalsy();
+  });
 });
