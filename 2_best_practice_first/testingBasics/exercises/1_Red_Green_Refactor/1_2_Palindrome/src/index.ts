@@ -1,4 +1,4 @@
 export function isPalindrome(word: string) {
-  if (word === "mom") return true;
+  if (word.split("").reverse().join("") === word) return true;
   return false;
 }
