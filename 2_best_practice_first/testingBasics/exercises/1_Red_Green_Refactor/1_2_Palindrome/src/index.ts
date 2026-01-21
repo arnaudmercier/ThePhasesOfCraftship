@@ -3,6 +3,6 @@ function reverse(value: string) {
 }
 
 export function isPalindrome(word: string) {
-  if (reverse(word) === word) return true;
+  if (reverse(word).toLowerCase() === word.toLowerCase()) return true;
   return false;
 }
