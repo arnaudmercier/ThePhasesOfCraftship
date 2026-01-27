@@ -13,28 +13,31 @@ describe("password validator", () => {
 
     expect(response).toEqual({ result: null, errors: [] });
   });
-  it("should have a size greater than 5", () => {
-    const password = "short";
 
-    const response = PasswordValidator.validate(password);
+  const invalidPasswordTestCases = [
+    {
+      password: "short",
+      expectedErrors: ['Password must have at least a 5 characters long.'],
+      description: "should reject password with size less than or equal to 5"
+    },
+    {
+      password: "TrulyTooLongPassword",
+      expectedErrors: ['Password must have at most 15 characters long.'],
+      description: "should reject password with size greater than or equal to 15"
+    },
+    {
+      password: "no_uppercase",
+      expectedErrors: ['Password must have at least one uppercase letter.'],
+      description: "should reject password without uppercase letter"
+    }
+  ];
+  test.each(invalidPasswordTestCases)(
+    "$description",
+    ({ password, expectedErrors }) => {
+      const response = PasswordValidator.validate(password);
 
-    expect(response.result).toBeFalsy()
-    expect(response.errors).toEqual(['Password must have at least a 5 characters long.'])
-  });
-  it("should have a size less than 15", () => {
-    const password = "TrulyTooLongPassword";
-
-    const response = PasswordValidator.validate(password);
-
-    expect(response.result).toBeFalsy()
-    expect(response.errors).toEqual(['Password must have at most 15 characters long.'])
-  });
-  it("should have an uppercase letter", () => {
-    const password = "no_uppercase";
-
-    const response = PasswordValidator.validate(password);
-
-    expect(response.result).toBeFalsy()
-    expect(response.errors).toEqual(['Password must have at least one uppercase letter.'])
-  });
+      expect(response.result).toBeFalsy();
+      expect(response.errors).toEqual(expectedErrors);
+    }
+  );
 });
