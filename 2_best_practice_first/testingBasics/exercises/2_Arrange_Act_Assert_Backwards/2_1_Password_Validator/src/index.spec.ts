@@ -21,4 +21,12 @@ describe("password validator", () => {
     expect(response.result).toBeFalsy()
     expect(response.errors).toEqual(['Password must have at least a 5 characters long.'])
   });
+  it("should have a size less than 15", () => {
+    const password = "TrulyTooLongPassword";
+
+    const response = PasswordValidator.validate(password);
+
+    expect(response.result).toBeFalsy()
+    expect(response.errors).toEqual(['Password must have at most 15 characters long.'])
+  });
 });
