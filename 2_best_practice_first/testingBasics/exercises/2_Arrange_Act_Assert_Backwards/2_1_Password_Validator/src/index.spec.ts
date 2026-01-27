@@ -29,4 +29,12 @@ describe("password validator", () => {
     expect(response.result).toBeFalsy()
     expect(response.errors).toEqual(['Password must have at most 15 characters long.'])
   });
+  it("should have an uppercase letter", () => {
+    const password = "no_uppercase";
+
+    const response = PasswordValidator.validate(password);
+
+    expect(response.result).toBeFalsy()
+    expect(response.errors).toEqual(['Password must have at least one uppercase letter.'])
+  });
 });
