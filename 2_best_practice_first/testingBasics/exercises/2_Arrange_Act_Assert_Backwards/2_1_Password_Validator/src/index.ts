@@ -12,6 +12,10 @@ export class PasswordValidator {
     {
       isValid: (password: string) => /[A-Z]/.test(password),
       errorMessage: 'Password must have at least one uppercase letter.'
+    },
+    {
+      isValid: (password: string) => /\d/.test(password),
+      errorMessage: 'Password must have at least one digit.'
     }
   ];
 

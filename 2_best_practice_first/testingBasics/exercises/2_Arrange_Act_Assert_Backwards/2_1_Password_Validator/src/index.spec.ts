@@ -7,7 +7,7 @@ import { PasswordValidator } from "./index";
 
 describe("password validator", () => {
   it("should return a valid response", () => {
-    const password = "anyPassword";
+    const password = "anyPassword1";
 
     const response = PasswordValidator.validate(password);
 
@@ -29,6 +29,11 @@ describe("password validator", () => {
       password: "no_uppercase",
       expectedErrors: ['Password must have at least one uppercase letter.'],
       description: "should reject password without uppercase letter"
+    },
+    {
+      password: 'NoDigit',
+      expectedErrors: ['Password must have at least one digit.'],
+      description: "should reject password without digit"
     }
   ];
   test.each(invalidPasswordTestCases)(
