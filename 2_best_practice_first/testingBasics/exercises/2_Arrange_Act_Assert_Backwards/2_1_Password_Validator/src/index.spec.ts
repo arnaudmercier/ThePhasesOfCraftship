@@ -6,12 +6,12 @@
 import { PasswordValidator } from "./index";
 
 describe("password validator", () => {
-  it("should return a valid response", () => {
+  it("should return a successful response", () => {
     const password = "anyPassword1";
 
     const response = PasswordValidator.validate(password);
 
-    expect(response).toEqual({ result: null, errors: [] });
+    expect(response).toEqual({ result: true, errors: [] });
   });
 
   const invalidPasswordTestCases = [

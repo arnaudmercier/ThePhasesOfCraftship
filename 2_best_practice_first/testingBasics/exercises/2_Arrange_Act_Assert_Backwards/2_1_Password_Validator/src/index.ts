@@ -25,7 +25,7 @@ export class PasswordValidator {
         return { result: false, errors: [rule.errorMessage] };
       }
     }
-    return { result: null, errors: [] };
+    return { result: true, errors: [] };
   }
 }
 interface ValidationRule {
