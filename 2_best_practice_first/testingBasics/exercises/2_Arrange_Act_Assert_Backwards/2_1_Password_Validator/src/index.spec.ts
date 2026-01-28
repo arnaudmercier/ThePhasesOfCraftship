@@ -32,7 +32,7 @@ describe("password validator", () => {
     }
   ];
   test.each(invalidPasswordTestCases)(
-    "$description",
+    "$description for password: '$password'",
     ({ password, expectedErrors }) => {
       const response = PasswordValidator.validate(password);
 
