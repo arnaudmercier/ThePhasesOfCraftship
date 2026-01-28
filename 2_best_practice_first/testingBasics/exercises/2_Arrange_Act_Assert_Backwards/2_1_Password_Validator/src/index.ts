@@ -20,10 +20,14 @@ export class PasswordValidator {
   ];
 
   static validate(password: string) {
+    const errors: string[] = [];
     for (const rule of this.validationRules) {
       if (!rule.isValid(password)) {
-        return { result: false, errors: [rule.errorMessage] };
+        errors.push(rule.errorMessage);
       }
+    }
+    if(errors.length > 0) {
+      return { result: false, errors };
     }
     return { result: true, errors: [] };
   }
