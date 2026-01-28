@@ -1,14 +1,30 @@
 export class PasswordValidator {
+
+  private static validationRules: ValidationRule[] = [
+    {
+      isValid: (password: string) => password.length > 5,
+      errorMessage: 'Password must have at least a 5 characters long.'
+    },
+    {
+      isValid: (password: string) => password.length < 15,
+      errorMessage: 'Password must have at most 15 characters long.'
+    },
+    {
+      isValid: (password: string) => /[A-Z]/.test(password),
+      errorMessage: 'Password must have at least one uppercase letter.'
+    }
+  ];
+
   static validate(password: string) {
-    if(password.length <= 5) {
-      return { result: false, errors: ['Password must have at least a 5 characters long.'] };
-    }
-    if(password.length >= 15) {
-      return { result: false, errors: ['Password must have at most 15 characters long.'] };
-    }
-    if(!/[A-Z]/.test(password)) {
-        return { result: false, errors: ['Password must have at least one uppercase letter.'] };
+    for (const rule of this.validationRules) {
+      if (!rule.isValid(password)) {
+        return { result: false, errors: [rule.errorMessage] };
+      }
     }
     return { result: null, errors: [] };
   }
+}
+interface ValidationRule {
+  isValid: (password: string) => boolean;
+  errorMessage: string;
 }
