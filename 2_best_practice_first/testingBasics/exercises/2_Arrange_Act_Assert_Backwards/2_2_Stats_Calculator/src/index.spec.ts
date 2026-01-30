@@ -21,5 +21,10 @@ describe('stats calculator', () => {
 
         expect(statistics.min).toBe(-8)
     })
+  it("should calculate the max value of the sequence", () => {
+    const statistics = StatisticsCalculator.calculate(sequences);
+
+    expect(statistics.max).toBe(53);
+  });
 })
 
