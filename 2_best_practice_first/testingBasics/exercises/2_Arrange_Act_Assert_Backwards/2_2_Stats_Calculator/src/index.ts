@@ -1,6 +1,6 @@
 export class StatisticsCalculator {
 
-  static calculate(sequences: number[]) {
+  static calculate(sequences: number[]): Statistics {
     return {
       min: Math.min(...sequences),
       max: Math.max(...sequences),
@@ -8,4 +8,9 @@ export class StatisticsCalculator {
     };
   }
 
+}
+interface Statistics {
+  min: number;
+  max: number;
+  count: number;
 }
