@@ -9,22 +9,24 @@ process a sequence of integer numbers
   - average value = 18.666666666666668
  */
 
-import { StatisticsCalculator } from "./index";
+import {StatisticsCalculator} from "./index";
 
-describe('stats calculator', () => {
+describe("stats calculator", () => {
+  const sequences = [2, 4, 21, -8, 53, 40];
 
-    const sequences = [2, 4, 21, -8, 53, 40]
+  it("should calculate the min value of the sequence", () => {
+    const statistics = StatisticsCalculator.calculate(sequences);
 
-    it('should calculate the min value of the sequence', () => {
-
-        const statistics = StatisticsCalculator.calculate(sequences)
-
-        expect(statistics.min).toBe(-8)
-    })
+    expect(statistics.min).toBe(-8);
+  });
   it("should calculate the max value of the sequence", () => {
     const statistics = StatisticsCalculator.calculate(sequences);
 
     expect(statistics.max).toBe(53);
   });
-})
+  it("should calculate the number of elements in the sequence", () => {
+    const statistics = StatisticsCalculator.calculate(sequences);
 
+    expect(statistics.count).toBe(6);
+  });
+});
