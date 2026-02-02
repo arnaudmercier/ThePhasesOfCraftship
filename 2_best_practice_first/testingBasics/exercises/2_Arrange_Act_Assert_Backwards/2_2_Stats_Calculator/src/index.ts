@@ -1,7 +1,7 @@
 export class StatsCalculator {
   static calculate(sequences: number[]) {
     return {
-      min: -8
+      min: Math.min(...sequences)
     };
   }
 }

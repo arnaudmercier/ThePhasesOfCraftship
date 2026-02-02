@@ -19,4 +19,18 @@ describe("stats calculator", () => {
 
     expect(statistics.min).toEqual(-8)
   });
+  it("should calculate 0 as the min value for positive sequence [10, 5, 0, 1, 3]", () => {
+    const sequences = [10, 5, 0, 1, 3];
+
+    const statistics = StatsCalculator.calculate(sequences);
+
+    expect(statistics.min).toEqual(0);
+  });
+  it("should calculate -21 as the min value for negative sequence [-10, -5, -1, -21, -3]", () => {
+    const sequences = [-10, -5, -1, -21, -3];
+
+    const statistics = StatsCalculator.calculate(sequences);
+
+    expect(statistics.min).toEqual(-21);
+  });
 });
