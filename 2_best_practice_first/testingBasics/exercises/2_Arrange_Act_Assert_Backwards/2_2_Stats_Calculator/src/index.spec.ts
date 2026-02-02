@@ -12,25 +12,16 @@ process a sequence of integer numbers
 import { StatsCalculator } from "./index";
 
 describe("stats calculator", () => {
-  it("should calculate -8 as the min value for sequence [2, 4, 21, -8, 53, 40]", () => {
-    const sequences = [2, 4, 21, -8, 53, 40];
+  test.each([
+    { min: -8, sequences: [2, 4, 21, -8, 53, 40], description: "positive and negative numbers" },
+    { min: 0, sequences: [10, 5, 0, 1, 3], description: "positive sequence" },
+    { min: -21, sequences: [-10, -5, -1, -21, -3], description: "negative sequence" },
+  ])(
+    "should calculate $min as the min value for $description: $sequences",
+    ({ min, sequences }) => {
+      const statistics = StatsCalculator.calculate(sequences);
 
-    const statistics = StatsCalculator.calculate(sequences);
-
-    expect(statistics.min).toEqual(-8)
-  });
-  it("should calculate 0 as the min value for positive sequence [10, 5, 0, 1, 3]", () => {
-    const sequences = [10, 5, 0, 1, 3];
-
-    const statistics = StatsCalculator.calculate(sequences);
-
-    expect(statistics.min).toEqual(0);
-  });
-  it("should calculate -21 as the min value for negative sequence [-10, -5, -1, -21, -3]", () => {
-    const sequences = [-10, -5, -1, -21, -3];
-
-    const statistics = StatsCalculator.calculate(sequences);
-
-    expect(statistics.min).toEqual(-21);
-  });
+      expect(statistics.min).toEqual(min);
+    }
+  );
 });
