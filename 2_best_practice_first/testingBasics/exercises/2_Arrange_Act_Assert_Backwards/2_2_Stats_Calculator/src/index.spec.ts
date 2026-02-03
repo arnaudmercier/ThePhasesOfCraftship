@@ -71,4 +71,27 @@ describe("stats calculator", () => {
       expect(statistics.count).toEqual(count);
     }
   );
+  test.each([
+    {
+      average: 18.666666666666668,
+      sequences: [2, 4, 21, -8, 53, 40],
+      description: "positive and negative numbers",
+    },
+    {
+      average: 3.8,
+      sequences: [10, 5, 0, 1, 3],
+      description: "positive sequence",
+    },
+    {
+      average: -9.25,
+      sequences: [-10, -5, -1, -21],
+      description: "negative sequence",
+    },
+  ])(
+    "should calculate $average as the average value for $description: $sequences",
+    ({ average, sequences }) => {
+      const statistics = StatsCalculator.calculate(sequences);
+      expect(statistics.average).toEqual(average);
+    }
+  );
 });

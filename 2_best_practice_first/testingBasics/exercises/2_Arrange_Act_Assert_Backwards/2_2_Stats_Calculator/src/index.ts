@@ -4,8 +4,16 @@ export class StatsCalculator {
       min: this.min(sequences),
       max: this.max(sequences),
       count: this.count(sequences),
+      average: this.average(sequences),
     };
   }
+  private static average(sequences: number[]) {
+    return (
+      sequences.reduce((sum, current) => sum + current, 0) /
+      this.count(sequences)
+    );
+  }
+
   private static count(sequences: number[]) {
     return sequences.length;
   }
@@ -23,4 +31,5 @@ interface Statistics {
   min: number;
   max: number;
   count: number;
+  average: number;
 }
