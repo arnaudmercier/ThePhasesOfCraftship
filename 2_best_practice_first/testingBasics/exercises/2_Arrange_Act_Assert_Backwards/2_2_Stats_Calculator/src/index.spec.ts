@@ -13,9 +13,17 @@ import { StatsCalculator } from "./index";
 
 describe("stats calculator", () => {
   test.each([
-    { min: -8, sequences: [2, 4, 21, -8, 53, 40], description: "positive and negative numbers" },
+    {
+      min: -8,
+      sequences: [2, 4, 21, -8, 53, 40],
+      description: "positive and negative numbers",
+    },
     { min: 0, sequences: [10, 5, 0, 1, 3], description: "positive sequence" },
-    { min: -21, sequences: [-10, -5, -1, -21, -3], description: "negative sequence" },
+    {
+      min: -21,
+      sequences: [-10, -5, -1, -21, -3],
+      description: "negative sequence",
+    },
   ])(
     "should calculate $min as the min value for $description: $sequences",
     ({ min, sequences }) => {
@@ -25,15 +33,42 @@ describe("stats calculator", () => {
     }
   );
   test.each([
-    { max: 53, sequences: [2, 4, 21, -8, 53, 40], description: "positive and negative numbers" },
+    {
+      max: 53,
+      sequences: [2, 4, 21, -8, 53, 40],
+      description: "positive and negative numbers",
+    },
     { max: 10, sequences: [10, 5, 0, 1, 3], description: "positive sequence" },
-    { max: -1, sequences: [-10, -5, -1, -21, -3], description: "negative sequence" },
+    {
+      max: -1,
+      sequences: [-10, -5, -1, -21, -3],
+      description: "negative sequence",
+    },
   ])(
     "should calculate $max as the max value for $description: $sequences",
     ({ max, sequences }) => {
       const statistics = StatsCalculator.calculate(sequences);
 
       expect(statistics.max).toEqual(max);
+    }
+  );
+  test.each([
+    {
+      count: 6,
+      sequences: [2, 4, 21, -8, 53, 40],
+      description: "positive and negative numbers",
+    },
+    { count: 5, sequences: [10, 5, 0, 1, 3], description: "positive sequence" },
+    {
+      count: 4,
+      sequences: [-10, -5, -1, -21],
+      description: "negative sequence",
+    },
+  ])(
+    "should calculate $count as the number of elements for $description: $sequences",
+    ({ count, sequences }) => {
+      const statistics = StatsCalculator.calculate(sequences);
+      expect(statistics.count).toEqual(count);
     }
   );
 });

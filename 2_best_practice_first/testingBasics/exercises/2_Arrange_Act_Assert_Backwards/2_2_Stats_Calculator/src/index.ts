@@ -3,6 +3,7 @@ export class StatsCalculator {
     return {
       min: Math.min(...sequences),
       max: Math.max(...sequences),
+      count: sequences.length,
     };
   }
 }
