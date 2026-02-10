@@ -24,3 +24,7 @@ test.each([
 ])("%p should be a valid range time", (range, expected) => {
   expect(MilitaryRangeTime.isValid(range)).toBe(expected);
 });
+
+it("knows start and end times aren't the same", () => {
+  expect(MilitaryRangeTime.isValid("12:30 - 12:30")).toBe(false);
+});
