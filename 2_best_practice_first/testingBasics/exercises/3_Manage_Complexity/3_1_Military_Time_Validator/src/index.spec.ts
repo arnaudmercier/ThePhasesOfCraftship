@@ -28,3 +28,9 @@ test.each([
 it("knows start and end times aren't the same", () => {
   expect(MilitaryRangeTime.isValid("12:30 - 12:30")).toBe(false);
 });
+it("knows end time is greater then start time", () => {
+  expect(MilitaryRangeTime.isValid("14:00 - 13:00")).toBe(false);
+});
+it("knows end time is greater then start time", () => {
+  expect(MilitaryRangeTime.isValid("01:00 - 02:00")).toBe(true);
+});
