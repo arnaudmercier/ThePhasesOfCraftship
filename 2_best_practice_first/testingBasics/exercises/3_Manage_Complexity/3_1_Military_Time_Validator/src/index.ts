@@ -1,7 +1,7 @@
 export class MilitaryRangeTime {
 
   static isValid(range: string) {
-    return true;
+    return range.length === 13;
   }
 
 }

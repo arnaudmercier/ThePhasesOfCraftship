@@ -13,13 +13,13 @@ Invalid range samples:
 "14:00 - 13:00" (end time is before start time)
  */
 
+import { MilitaryRangeTime } from "./index";
 
-import {MilitaryRangeTime} from "./index";
-
-describe('military time validator', () => {
-
-    it('should be a valid range time', () => {
-        expect(MilitaryRangeTime.isValid("00:00 - 00:01")).toBe(true);
-    });
-
-})
+describe("military time validator", () => {
+  it("should be a valid range time", () => {
+    expect(MilitaryRangeTime.isValid("00:00 - 00:01")).toBeTruthy();
+  });
+  it("should have a a length of 13", () => {
+    expect(MilitaryRangeTime.isValid("00:00 00:01")).toBeFalsy();
+  });
+});
