@@ -15,11 +15,12 @@ Invalid range samples:
 
 import { MilitaryRangeTime } from "./index";
 
-describe("military time validator", () => {
-  it("should be a valid range time", () => {
-    expect(MilitaryRangeTime.isValid("00:00 - 00:01")).toBeTruthy();
-  });
-  it("should have a a length of 13", () => {
-    expect(MilitaryRangeTime.isValid("00:00 00:01")).toBeFalsy();
-  });
+test.each([
+  ["00:00 - 00:01", true],
+  ["22:00 - 23:12", true],
+  ["00:00 - 23:59", true],
+  ["00:00 00:01", false],
+  ["q0$0b x h0*qs", false],
+])("%p should be a valid range time", (range, expected) => {
+  expect(MilitaryRangeTime.isValid(range)).toBe(expected);
 });
