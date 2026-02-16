@@ -64,4 +64,10 @@ describe("boolean calculator", () => {
 
       expect(result).toBeTruthy();
   });
+    it(`should evaluate 'FALSE' to false`, () => {
+
+      const result = BooleanCalculator.evaluate('FALSE');
+
+      expect(result).toBeFalsy();
+  });
 })

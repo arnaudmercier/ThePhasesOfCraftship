@@ -1,5 +1,5 @@
 export class BooleanCalculator {
   static evaluate(expression: string): boolean {
-    return true;
+    return expression === 'TRUE';
   }
 }
