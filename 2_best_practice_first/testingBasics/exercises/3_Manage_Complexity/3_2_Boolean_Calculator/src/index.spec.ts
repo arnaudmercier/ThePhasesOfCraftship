@@ -1,7 +1,4 @@
-
-describe('boolean calculator', () => {
-
-})
+describe("boolean calculator", () => {});
 /*
 Boolean calculator
 
@@ -59,15 +56,29 @@ import { BooleanCalculator } from "./index";
 
 describe("boolean calculator", () => {
   it(`should evaluate 'TRUE' to true`, () => {
+    const result = BooleanCalculator.evaluate("TRUE");
 
-      const result = BooleanCalculator.evaluate('TRUE');
-
-      expect(result).toBeTruthy();
+    expect(result).toBeTruthy();
   });
-    it(`should evaluate 'FALSE' to false`, () => {
+  it(`should evaluate 'FALSE' to false`, () => {
+    const result = BooleanCalculator.evaluate("FALSE");
 
-      const result = BooleanCalculator.evaluate('FALSE');
-
-      expect(result).toBeFalsy();
+    expect(result).toBeFalsy();
   });
-})
+  it(`should evaluate 'TRUE OR FALSE' to true`, () => {
+    const result = BooleanCalculator.evaluate("TRUE OR FALSE");
+
+    expect(result).toBeTruthy();
+  });
+  it(`should evaluate 'FALSE OR FALSE' to false`, () => {
+    const result = BooleanCalculator.evaluate("FALSE OR FALSE");
+
+    expect(result).toBeFalsy();
+  });
+
+    it(`should evaluate 'FALSE OR FALSE OR TRUE' to true`, () => {
+    const result = BooleanCalculator.evaluate("FALSE OR FALSE OR TRUE");
+
+    expect(result).toBeTruthy();
+  });
+});
