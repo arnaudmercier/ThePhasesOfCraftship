@@ -7,14 +7,13 @@ export class BooleanCalculator {
       if (token === "TRUE" || token === "FALSE") {
         postfixs.push(token === "TRUE");
       }
-      if (token === "OR") {
+      if (token === "OR" || token === "AND") {
         operators.push(token);
       }
     }
     while (operators.length > 0) {
       postfixs.push(operators.pop()!);
     }
-
     const outputs: boolean[] = [];
     for (const token of postfixs) {
       if (typeof token === "boolean") {
@@ -24,6 +23,11 @@ export class BooleanCalculator {
         const right = outputs.pop()!;
         const left = outputs.pop()!;
         outputs.push(left || right);
+      }
+      if (token === "AND") {
+        const right = outputs.pop()!;
+        const left = outputs.pop()!;
+        outputs.push(left && right);
       }
     }
     return outputs.pop() || false;

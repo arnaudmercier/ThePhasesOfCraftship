@@ -69,6 +69,8 @@ describe("boolean calculator", () => {
     ["TRUE OR FALSE", true],
     ["FALSE OR FALSE", false],
     ["FALSE OR FALSE OR TRUE", true],
+    ["FALSE AND TRUE", false],
+    ["TRUE AND TRUE", true],
   ])('should evaluate "%s" to %s', (expression, expected) => {
     const result = BooleanCalculator.evaluate(expression);
 
