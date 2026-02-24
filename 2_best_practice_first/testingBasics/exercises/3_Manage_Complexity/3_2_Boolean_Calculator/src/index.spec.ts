@@ -66,11 +66,21 @@ describe("boolean calculator", () => {
     expect(result).toBeFalsy();
   });
   test.each([
+    ["NOT TRUE", false],
+    ["NOT FALSE", true],
+    ["TRUE AND FALSE OR NOT FALSE ", true],
+  ])('should evaluate with NOT from "%s" to %s', (expression, expected) => {
+    const result = BooleanCalculator.evaluate(expression);
+
+    expect(result).toBe(expected);
+  });
+  test.each([
     ["TRUE OR FALSE", true],
     ["FALSE OR FALSE", false],
     ["FALSE OR FALSE OR TRUE", true],
     ["FALSE AND TRUE", false],
     ["TRUE AND TRUE", true],
+    ["TRUE AND FALSE OR NOT FALSE ", true],
   ])('should evaluate "%s" to %s', (expression, expected) => {
     const result = BooleanCalculator.evaluate(expression);
 
