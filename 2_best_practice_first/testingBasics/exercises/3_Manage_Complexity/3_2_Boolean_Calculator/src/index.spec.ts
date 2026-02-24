@@ -65,20 +65,13 @@ describe("boolean calculator", () => {
 
     expect(result).toBeFalsy();
   });
-  it(`should evaluate 'TRUE OR FALSE' to true`, () => {
-    const result = BooleanCalculator.evaluate("TRUE OR FALSE");
+  test.each([
+    ["TRUE OR FALSE", true],
+    ["FALSE OR FALSE", false],
+    ["FALSE OR FALSE OR TRUE", true],
+  ])('should evaluate "%s" to %s', (expression, expected) => {
+    const result = BooleanCalculator.evaluate(expression);
 
-    expect(result).toBeTruthy();
-  });
-  it(`should evaluate 'FALSE OR FALSE' to false`, () => {
-    const result = BooleanCalculator.evaluate("FALSE OR FALSE");
-
-    expect(result).toBeFalsy();
-  });
-
-    it(`should evaluate 'FALSE OR FALSE OR TRUE' to true`, () => {
-    const result = BooleanCalculator.evaluate("FALSE OR FALSE OR TRUE");
-
-    expect(result).toBeTruthy();
+    expect(result).toBe(expected);
   });
 });
