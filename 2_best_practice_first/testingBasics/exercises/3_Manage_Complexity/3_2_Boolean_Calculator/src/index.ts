@@ -1,21 +1,22 @@
+import Stack from './stack'
+
 export class BooleanCalculator {
   static evaluate(expression: string): boolean {
     const tokens = expression.match(/[^\s()]+|[()]/g) || [];
     const postfixs: (boolean | string)[] = [];
-    const operators: string[] = [];
+    const operators = new Stack();
+    
     for (const token of tokens) {
       if (token === "TRUE" || token === "FALSE") {
         postfixs.push(token === "TRUE");
       }
       if (token === "NOT" || token === "OR" || token === "AND") {
-        let lastOperator = operators[operators.length - 1];
         while (
-          operators.length !== 0 &&
-          lastOperator !== "(" &&
-          precedence(lastOperator) >= precedence(token)
+          operators.isNotEmpty() &&
+          operators.peek() !== "(" &&
+          precedence(operators.peek()!) >= precedence(token)
         ) {
           postfixs.push(operators.pop()!);
-          lastOperator = operators[operators.length - 1];
         }
         operators.push(token);
       }
@@ -23,17 +24,15 @@ export class BooleanCalculator {
         operators.push(token);
       }
       if (token === ")") {
-        const lastOperator = operators[operators.length - 1];
-        while (operators.length !== 0 && lastOperator !== "(") {
-          const lastOperator = operators[operators.length - 1];
+        while (operators.isNotEmpty() && operators.peek() !== "(") {
           postfixs.push(operators.pop()!);
         }
-        if (operators.length !== 0) {
+        if (operators.isNotEmpty()) {
           operators.pop();
         }
       }
     }
-    while (operators.length > 0) {
+    while (operators.size() > 0) {
       postfixs.push(operators.pop()!);
     }
     const outputs: boolean[] = [];
