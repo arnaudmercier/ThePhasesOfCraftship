@@ -91,4 +91,13 @@ describe("boolean calculator", () => {
 
     expect(result).toBeFalsy();
   });
+  test.each([
+    ["FALSE AND (TRUE OR TRUE OR TRUE)", false],
+    ["NOT (TRUE AND TRUE)", false],
+    ["TRUE AND (FALSE OR TRUE)", true],
+  ])('should evaluate expression with parenthesis "%s" to %s', (expression, expected) => {
+    const result = BooleanCalculator.evaluate(expression);
+
+    expect(result).toBe(expected);
+  });
 });
