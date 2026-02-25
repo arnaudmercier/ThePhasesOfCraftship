@@ -1,11 +1,16 @@
-import Stack from './stack'
+import Stack from "./stack";
 
 export class BooleanCalculator {
   static evaluate(expression: string): boolean {
     const tokens = expression.match(/[^\s()]+|[()]/g) || [];
+    const postfixs = this.toPostfix(tokens);
+    return this.evaluatePostfix(postfixs);
+  }
+
+  private static toPostfix(tokens: string[]) {
     const postfixs: (boolean | string)[] = [];
     const operators = new Stack();
-    
+
     for (const token of tokens) {
       if (token === "TRUE" || token === "FALSE") {
         postfixs.push(token === "TRUE");
@@ -35,6 +40,10 @@ export class BooleanCalculator {
     while (operators.size() > 0) {
       postfixs.push(operators.pop()!);
     }
+    return postfixs;
+  }
+
+  private static evaluatePostfix(postfixs: (boolean | string)[]): boolean {
     const outputs: boolean[] = [];
     for (const token of postfixs) {
       if (typeof token === "boolean") {
