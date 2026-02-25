@@ -86,4 +86,9 @@ describe("boolean calculator", () => {
 
     expect(result).toBe(expected);
   });
+  it(`should manage precedence and evaluate 'NOT FALSE AND FALSE' to false`, () => {
+    const result = BooleanCalculator.evaluate("NOT FALSE AND FALSE");
+
+    expect(result).toBeFalsy();
+  });
 });

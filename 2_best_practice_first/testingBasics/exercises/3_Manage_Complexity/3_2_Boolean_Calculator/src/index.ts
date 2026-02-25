@@ -8,6 +8,13 @@ export class BooleanCalculator {
         postfixs.push(token === "TRUE");
       }
       if (token === "OR" || token === "AND" || token === "NOT") {
+        const lastOperator = operators[operators.length - 1];
+        while (
+          operators.length != 0 &&
+          precedence(lastOperator) >= precedence(token)
+        ) {
+          postfixs.push(operators.pop()!);
+        }
         operators.push(token);
       }
     }
@@ -37,4 +44,10 @@ export class BooleanCalculator {
     }
     return outputs.pop() || false;
   }
+}
+function precedence(operator: string): number {
+  if (operator === "NOT") return 3;
+  if (operator === "AND") return 2;
+  if (operator === "OR") return 1;
+  return 0;
 }
