@@ -1,7 +1,6 @@
-import express, { Request, Response } from 'express';
-import { prisma } from './database';
-import { Student, Class, Assignment, StudentAssignment } from '@prisma/client';
-import { error } from 'console';
+import express, { Request, Response } from "express";
+import { prisma } from "./database";
+
 const cors = require('cors');
 const app = express();
 app.use(express.json());
@@ -16,7 +15,6 @@ const Errors = {
     ClientError: 'ClientError',
     StudentAlreadyEnrolled: 'StudentAlreadyEnrolled'
   }
-
 
 function isMissingKeys (data: any, keysToCheckFor: string[]) {
     for (let key of keysToCheckFor) {
@@ -34,9 +32,22 @@ function isUUID (id: string) {
 }
 
 // API Endpoints
+app.post("/students", createStudent);
+app.post("/classes", createClasses);
+app.post("/class-enrollments", assignStudentToClass);
+app.post("/assignments", createAssignment);
+app.post("/student-assignments", assignStudentToCAssignment);
+app.post("/student-assignments/submit", submitStudentAssignment);
+app.post("/student-assignments/grade", gradeStudentAssignment);
+app.get("/students", getAllStudents);
+app.get("/students/:id", getStudentById);
+app.get("/assignments/:id", getAssignmentById);
+app.get("/classes/:id/assignments", getAssignmentsForClass);
+app.get("/student/:id/assignments", getStudentSubmittedAssignments);
+app.get("/student/:id/grades", getStudentGrades);
 
 // POST student created
-app.post('/students', async (req: Request, res: Response) => {
+async function createStudent(req: Request, res: Response)  {
 	try {
 		if (isMissingKeys(req.body, ['name'])) {
 			return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
@@ -54,10 +65,10 @@ app.post('/students', async (req: Request, res: Response) => {
 	} catch (error) {
 		res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
 	}
-});
+}
 
 // POST class created
-app.post('/classes', async (req: Request, res: Response) => {
+async function createClasses(req: Request, res: Response)  {
     try {
         if (isMissingKeys(req.body, ['name'])) {
             return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
@@ -75,10 +86,10 @@ app.post('/classes', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // POST student assigned to class
-app.post('/class-enrollments', async (req: Request, res: Response) => {
+async function assignStudentToClass(req: Request, res: Response) {
     try {
         if (isMissingKeys(req.body, ['studentId', 'classId'])) {
             return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
@@ -132,10 +143,10 @@ app.post('/class-enrollments', async (req: Request, res: Response) => {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
  
-});
+}
 
 // POST assignment created
-app.post('/assignments', async (req: Request, res: Response) => {
+async function createAssignment(req: Request, res: Response) {
     try {
         if (isMissingKeys(req.body, ['classId', 'title'])) {
             return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
@@ -154,56 +165,80 @@ app.post('/assignments', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
-
+}
 
 // POST student assigned to assignment
-app.post('/student-assignments', async (req: Request, res: Response) => {
-    try {
-        if (isMissingKeys(req.body, ['studentId', 'assignmentId'])) {
-            return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
-        }
-    
-        const { studentId, assignmentId, grade } = req.body;
-    
-        // check if student exists
-        const student = await prisma.student.findUnique({
-            where: {
-                id: studentId
-            }
+async function assignStudentToCAssignment(req: Request, res: Response) {
+  try {
+    if (isMissingKeys(req.body, ["studentId", "assignmentId"])) {
+      return res
+        .status(400)
+        .json({
+          error: Errors.ValidationError,
+          data: undefined,
+          success: false,
         });
-    
-        if (!student) {
-            return res.status(404).json({ error: Errors.StudentNotFound, data: undefined, success: false });
-        }
-    
-        // check if assignment exists
-        const assignment = await prisma.assignment.findUnique({
-            where: {
-                id: assignmentId
-            }
-        });
-    
-        if (!assignment) {
-            return res.status(404).json({ error: Errors.AssignmentNotFound, data: undefined, success: false });
-        }
-    
-        const studentAssignment = await prisma.studentAssignment.create({
-            data: {
-                studentId,
-                assignmentId,
-            }
-        });
-    
-        res.status(201).json({ error: undefined, data: parseForResponse(studentAssignment), success: true });
-    } catch (error) {
-        res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
 
-});
+    const { studentId, assignmentId, grade } = req.body;
+
+    // check if student exists
+    const student = await prisma.student.findUnique({
+      where: {
+        id: studentId,
+      },
+    });
+
+    if (!student) {
+      return res
+        .status(404)
+        .json({
+          error: Errors.StudentNotFound,
+          data: undefined,
+          success: false,
+        });
+    }
+
+    // check if assignment exists
+    const assignment = await prisma.assignment.findUnique({
+      where: {
+        id: assignmentId,
+      },
+    });
+
+    if (!assignment) {
+      return res
+        .status(404)
+        .json({
+          error: Errors.AssignmentNotFound,
+          data: undefined,
+          success: false,
+        });
+    }
+
+    const studentAssignment = await prisma.studentAssignment.create({
+      data: {
+        studentId,
+        assignmentId,
+      },
+    });
+
+    res
+      .status(201)
+      .json({
+        error: undefined,
+        data: parseForResponse(studentAssignment),
+        success: true,
+      });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ error: Errors.ServerError, data: undefined, success: false });
+  }
+}
 
 // POST student submitted assignment
-app.post('/student-assignments/submit', async (req: Request, res: Response) => {
+async function submitStudentAssignment(req: Request, res: Response)  {
 	try {
 		if (isMissingKeys(req.body, ['id'])) {
 			return res.status(400).json({ error: Errors.ValidationError, data: undefined, success: false });
@@ -235,10 +270,10 @@ app.post('/student-assignments/submit', async (req: Request, res: Response) => {
 	} catch (error) {
 		res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
 	}
-});
+}
 
 // POST student assignment graded
-app.post('/student-assignments/grade', async (req: Request, res: Response) => {
+async function gradeStudentAssignment(req: Request, res: Response)  {
     try {
 
         if (isMissingKeys(req.body, ['id', 'grade'])) {
@@ -276,11 +311,10 @@ app.post('/student-assignments/grade', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
-
+}
 
 // GET all students
-app.get('/students', async (req: Request, res: Response) => {
+async function getAllStudents(req: Request, res: Response)  {
     try {
         const students = await prisma.student.findMany({
             include: {
@@ -296,10 +330,10 @@ app.get('/students', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // GET a student by id
-app.get('/students/:id', async (req: Request, res: Response) => {
+async function getStudentById(req: Request, res: Response)  {
     try {
         const { id } = req.params;
         if(!isUUID(id)) {
@@ -324,10 +358,10 @@ app.get('/students/:id', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // GET assignment by id
-app.get('/assignments/:id', async (req: Request, res: Response) => {
+async function getAssignmentById(req: Request, res: Response) {
     try {
         const { id } = req.params;
         if(!isUUID(id)) {
@@ -351,10 +385,10 @@ app.get('/assignments/:id', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // GET all assignments for class
-app.get('/classes/:id/assignments', async (req: Request, res: Response) => {
+async function getAssignmentsForClass (req: Request, res: Response)  {
     try {
         const { id } = req.params;
         if(!isUUID(id)) {
@@ -386,10 +420,10 @@ app.get('/classes/:id/assignments', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // GET all student submitted assignments
-app.get('/student/:id/assignments', async (req: Request, res: Response) => {
+async function getStudentSubmittedAssignments(req: Request, res: Response)  {
     try {
         const { id } = req.params;
         if(!isUUID(id)) {
@@ -421,10 +455,10 @@ app.get('/student/:id/assignments', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-});
+}
 
 // GET all student grades
-app.get('/student/:id/grades', async (req: Request, res: Response) => {
+async function getStudentGrades(req: Request, res: Response) {
     try {
         const { id } = req.params;
         if(!isUUID(id)) {
@@ -459,7 +493,7 @@ app.get('/student/:id/grades', async (req: Request, res: Response) => {
     } catch (error) {
         res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
-})
+}
 
 
 const port = process.env.PORT || 3000;
