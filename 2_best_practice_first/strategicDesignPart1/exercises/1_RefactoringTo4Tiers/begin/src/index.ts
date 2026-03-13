@@ -2,7 +2,7 @@ import express from "express";
 import { StudentController } from "./student/studentController";
 import { ClassController } from "./class/classController";
 import { AssignmentController } from "./assignment/assignmentController";
-import { errorHandler } from "./errorHandler";
+import { errorHandler } from "./error/errorHandler";
 import { StudentService } from "./student/studentService";
 import { ClassService } from "./class/classService";
 import { AssignmentService } from "./assignment/assignmentService";

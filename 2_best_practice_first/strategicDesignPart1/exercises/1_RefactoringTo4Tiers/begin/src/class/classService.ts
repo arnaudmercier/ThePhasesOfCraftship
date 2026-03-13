@@ -3,7 +3,7 @@ import {
   ClassNotFoundException,
   StudentAlreadyEnrolledException,
   StudentNotFoundException,
-} from "../exceptions";
+} from "../error/exceptions";
 
 export class ClassService {
   async getAssignmentsForClass(id: string) {

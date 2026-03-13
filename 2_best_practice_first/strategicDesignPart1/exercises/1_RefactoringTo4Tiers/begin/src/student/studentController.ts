@@ -1,9 +1,9 @@
 import express from "express";
 import { parseForResponse } from "../index";
 import { isMissingKeys, isUUID } from "../validation";
-import { ErrorHandler } from "../errorHandler";
-import catchAsync from "../catchAsync";
-import { InvalidRequestBodyException } from "../exceptions";
+import { ErrorHandler } from "../error/errorHandler";
+import catchAsync from "../error/catchAsync";
+import { InvalidRequestBodyException } from "../error/exceptions";
 import { StudentService } from "./studentService";
 
 export class StudentController {
