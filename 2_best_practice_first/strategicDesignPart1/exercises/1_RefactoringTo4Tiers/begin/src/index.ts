@@ -3,6 +3,7 @@ import { StudentController } from "./studentController";
 import { ClassController } from "./classController";
 import { AssignmentController } from "./assignmentController";
 import { errorHandler } from "./errorHandler";
+import { StudentService } from "./studentService";
 
 const cors = require("cors");
 const app = express();
@@ -14,7 +15,7 @@ export function parseForResponse(data: unknown) {
 }
 
 // Register routes from controllers
-app.use("/", new StudentController(errorHandler).getRouter());
+app.use("/", new StudentController(errorHandler, new StudentService()).getRouter());
 app.use("/", new ClassController(errorHandler).getRouter());
 app.use("/", new AssignmentController(errorHandler).getRouter());
 
