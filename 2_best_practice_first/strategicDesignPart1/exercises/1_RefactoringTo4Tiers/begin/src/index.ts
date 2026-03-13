@@ -5,6 +5,7 @@ import { AssignmentController } from "./assignmentController";
 import { errorHandler } from "./errorHandler";
 import { StudentService } from "./studentService";
 import { ClassService } from "./classService";
+import { AssignmentService } from "./assignmentService";
 
 const cors = require("cors");
 const app = express();
@@ -18,8 +19,7 @@ export function parseForResponse(data: unknown) {
 // Register routes from controllers
 app.use("/", new StudentController(errorHandler, new StudentService()).getRouter());
 app.use("/", new ClassController(errorHandler, new ClassService()).getRouter());
-app.use("/", new AssignmentController(errorHandler).getRouter());
-
+app.use("/", new AssignmentController(errorHandler, new AssignmentService()).getRouter());
 
 const port = process.env.PORT || 3000;
 

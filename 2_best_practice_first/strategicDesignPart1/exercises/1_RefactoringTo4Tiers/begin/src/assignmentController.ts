@@ -1,15 +1,15 @@
 import express from "express";
 import { parseForResponse } from "./index";
-import { prisma } from "./database";
 import { isMissingKeys, isUUID } from "./validation";
 import catchAsync from "./catchAsync";
 import { ErrorHandler } from "./errorHandler";
-import { AssignmentNotFoundException, InvalidRequestBodyException } from "./exceptions";
+import { InvalidRequestBodyException } from "./exceptions";
+import { AssignmentService } from "./assignmentService";
 
 export class AssignmentController {
   private router: express.Router;
 
-  constructor(private errorHandler: ErrorHandler) {
+  constructor(private errorHandler: ErrorHandler, private assignmentService: AssignmentService) {
     this.router = express.Router();
     this.setupRoutes();
     this.setupErrorHandler();
@@ -30,13 +30,7 @@ export class AssignmentController {
     }
 
     const { classId, title } = req.body;
-
-    const assignment = await prisma.assignment.create({
-      data: {
-        classId,
-        title,
-      },
-    });
+    const assignment = this.assignmentService.createAssignment(classId, title);
 
     res.status(201).json({
       error: undefined,
@@ -50,20 +44,7 @@ export class AssignmentController {
     if (!isUUID(id)) {
       throw new InvalidRequestBodyException();
     }
-    const assignment = await prisma.assignment.findUnique({
-      include: {
-        class: true,
-        studentTasks: true,
-      },
-      where: {
-        id,
-      },
-    });
-
-    if (!assignment) {
-      throw new AssignmentNotFoundException();
-    }
-
+    const assignment = await this.assignmentService.getAssignmentById(id);
     res.status(200).json({
       error: undefined,
       data: parseForResponse(assignment),
