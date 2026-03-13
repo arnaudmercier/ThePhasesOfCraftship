@@ -5,7 +5,23 @@ import { Errors } from "./errors";
 import { isMissingKeys, isUUID } from "./validation";
 
 export class StudentController {
-  constructor() {}
+  private router: express.Router;
+
+  constructor() {
+    this.router = express.Router();
+    this.setupRoutes();
+  }
+
+  private setupRoutes() {
+    this.router.post("/students", this.createStudent);
+    this.router.post("/student-assignments", this.assignStudentToCAssignment);
+    this.router.post("/student-assignments/submit", this.submitStudentAssignment);
+    this.router.post("/student-assignments/grade", this.gradeStudentAssignment);
+    this.router.get("/students", this.getAllStudents);
+    this.router.get("/students/:id", this.getStudentById);
+    this.router.get("/student/:id/assignments", this.getStudentSubmittedAssignments);
+    this.router.get("/student/:id/grades", this.getStudentGrades);
+  }
 
   createStudent = async (req: express.Request, res: express.Response) => {
     try {
@@ -31,9 +47,7 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
@@ -55,9 +69,7 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
@@ -96,16 +108,11 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
-  assignStudentToCAssignment = async (
-    req: express.Request,
-    res: express.Response
-  ) => {
+  assignStudentToCAssignment = async (req: express.Request, res: express.Response) => {
     try {
       if (isMissingKeys(req.body, ["studentId", "assignmentId"])) {
         return res.status(400).json({
@@ -160,16 +167,11 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
-  submitStudentAssignment = async (
-    req: express.Request,
-    res: express.Response
-  ) => {
+  submitStudentAssignment = async (req: express.Request, res: express.Response) => {
     try {
       if (isMissingKeys(req.body, ["id"])) {
         return res.status(400).json({
@@ -211,17 +213,12 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
   // POST student assignment graded
-  gradeStudentAssignment = async (
-    req: express.Request,
-    res: express.Response
-  ) => {
+  gradeStudentAssignment = async (req: express.Request, res: express.Response) => {
     try {
       if (isMissingKeys(req.body, ["id", "grade"])) {
         return res.status(400).json({
@@ -272,17 +269,12 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
   // GET all student submitted assignments
-  getStudentSubmittedAssignments = async (
-    req: express.Request,
-    res: express.Response
-  ) => {
+  getStudentSubmittedAssignments = async (req: express.Request, res: express.Response) => {
     try {
       const { id } = req.params;
       if (!isUUID(id)) {
@@ -324,9 +316,7 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
 
@@ -376,9 +366,11 @@ export class StudentController {
         success: true,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ error: Errors.ServerError, data: undefined, success: false });
+      res.status(500).json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
+
+  public getRouter(): express.Router {
+    return this.router;
+  }
 }

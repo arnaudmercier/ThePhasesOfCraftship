@@ -5,6 +5,19 @@ import { prisma } from "./database";
 import { isMissingKeys, isUUID } from "./validation";
 
 export class ClassController {
+  private router: express.Router;
+
+  constructor() {
+    this.router = express.Router();
+    this.setupRoutes();
+  }
+
+  private setupRoutes() {
+    this.router.post("/classes", this.createClasses);
+    this.router.post("/class-enrollments", this.assignStudentToClass);
+    this.router.get("/classes/:id/assignments", this.getAssignmentsForClass);
+  }
+
   getAssignmentsForClass = async (
     req: express.Request,
     res: express.Response
@@ -163,4 +176,8 @@ export class ClassController {
         .json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
+
+  public getRouter(): express.Router {
+    return this.router;
+  }
 }

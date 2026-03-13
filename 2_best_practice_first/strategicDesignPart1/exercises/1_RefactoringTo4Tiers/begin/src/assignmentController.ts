@@ -5,6 +5,18 @@ import { prisma } from "./database";
 import { isMissingKeys, isUUID } from "./validation";
 
 export class AssignmentController {
+  private router: express.Router;
+
+  constructor() {
+    this.router = express.Router();
+    this.setupRoutes();
+  }
+
+  private setupRoutes() {
+    this.router.post("/assignments", this.createAssignment);
+    this.router.get("/assignments/:id", this.getAssignmentById);
+  }
+
   createAssignment = async (req: express.Request, res: express.Response) => {
     try {
       if (isMissingKeys(req.body, ["classId", "title"])) {
@@ -75,4 +87,8 @@ export class AssignmentController {
         .json({ error: Errors.ServerError, data: undefined, success: false });
     }
   };
+
+  public getRouter(): express.Router {
+    return this.router;
+  }
 }
