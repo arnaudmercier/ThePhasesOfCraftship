@@ -2,6 +2,7 @@ import express from "express";
 import { StudentController } from "./studentController";
 import { ClassController } from "./classController";
 import { AssignmentController } from "./assignmentController";
+import { errorHandler } from "./errorHandler";
 
 const cors = require("cors");
 const app = express();
@@ -13,9 +14,10 @@ export function parseForResponse(data: unknown) {
 }
 
 // Register routes from controllers
-app.use("/", new StudentController().getRouter());
-app.use("/", new ClassController().getRouter());
-app.use("/", new AssignmentController().getRouter());
+app.use("/", new StudentController(errorHandler).getRouter());
+app.use("/", new ClassController(errorHandler).getRouter());
+app.use("/", new AssignmentController(errorHandler).getRouter());
+
 
 const port = process.env.PORT || 3000;
 
