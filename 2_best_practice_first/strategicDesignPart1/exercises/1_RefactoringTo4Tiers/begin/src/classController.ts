@@ -1,20 +1,15 @@
 import express from "express";
 import { parseForResponse } from "./index";
-import { prisma } from "./database";
 import { isMissingKeys, isUUID } from "./validation";
 import catchAsync from "./catchAsync";
 import { ErrorHandler } from "./errorHandler";
-import {
-  ClassNotFoundException,
-  InvalidRequestBodyException,
-  StudentAlreadyEnrolledException,
-  StudentNotFoundException,
-} from "./exceptions";
+import { InvalidRequestBodyException } from "./exceptions";
+import { ClassService } from "./classService";
 
 export class ClassController {
   private router: express.Router;
 
-  constructor(private errorHandler: ErrorHandler) {
+  constructor(private errorHandler: ErrorHandler, private classService: ClassService) {
     this.router = express.Router();
     this.setupRoutes();
     this.setupErrorHandler();
@@ -36,26 +31,7 @@ export class ClassController {
       throw new InvalidRequestBodyException();
     }
 
-    // check if class exists
-    const cls = await prisma.class.findUnique({
-      where: {
-        id,
-      },
-    });
-
-    if (!cls) {
-      throw new ClassNotFoundException();
-    }
-
-    const assignments = await prisma.assignment.findMany({
-      where: {
-        classId: id,
-      },
-      include: {
-        class: true,
-        studentTasks: true,
-      },
-    });
+    const assignments = await this.classService.getAssignmentsForClass(id);
 
     res.status(200).json({
       error: undefined,
@@ -70,12 +46,7 @@ export class ClassController {
     }
 
     const { name } = req.body;
-
-    const cls = await prisma.class.create({
-      data: {
-        name,
-      },
-    });
+    const cls = await this.classService.createClasses(name);
 
     res.status(201).json({ error: undefined, data: parseForResponse(cls), success: true });
   };
@@ -86,47 +57,7 @@ export class ClassController {
     }
 
     const { studentId, classId } = req.body;
-
-    // check if student exists
-    const student = await prisma.student.findUnique({
-      where: {
-        id: studentId,
-      },
-    });
-
-    if (!student) {
-      throw new StudentNotFoundException();
-    }
-
-    // check if class exists
-    const cls = await prisma.class.findUnique({
-      where: {
-        id: classId,
-      },
-    });
-
-    // check if student is already enrolled in class
-    const duplicatedClassEnrollment = await prisma.classEnrollment.findFirst({
-      where: {
-        studentId,
-        classId,
-      },
-    });
-
-    if (duplicatedClassEnrollment) {
-      throw new StudentAlreadyEnrolledException();
-    }
-
-    if (!cls) {
-      throw new ClassNotFoundException();
-    }
-
-    const classEnrollment = await prisma.classEnrollment.create({
-      data: {
-        studentId,
-        classId,
-      },
-    });
+    const classEnrollment = await this.classService.assignStudentToClass(studentId, classId);
 
     res.status(201).json({
       error: undefined,
