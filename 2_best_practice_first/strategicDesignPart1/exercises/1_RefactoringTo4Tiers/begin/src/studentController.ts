@@ -1,7 +1,8 @@
 import express from "express";
 import { prisma } from "./database";
-import { isMissingKeys, isUUID, parseForResponse } from "./index";
+import { parseForResponse } from "./index";
 import { Errors } from "./errors";
+import { isMissingKeys, isUUID } from "./validation";
 
 export class StudentController {
   constructor() {}

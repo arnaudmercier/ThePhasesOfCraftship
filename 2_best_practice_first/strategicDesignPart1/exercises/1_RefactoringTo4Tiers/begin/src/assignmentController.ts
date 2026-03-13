@@ -1,10 +1,10 @@
 import express from "express";
-import { isMissingKeys, isUUID, parseForResponse } from "./index";
+import { parseForResponse } from "./index";
 import { Errors } from "./errors";
 import { prisma } from "./database";
+import { isMissingKeys, isUUID } from "./validation";
 
 export class AssignmentController {
-
   createAssignment = async (req: express.Request, res: express.Response) => {
     try {
       if (isMissingKeys(req.body, ["classId", "title"])) {

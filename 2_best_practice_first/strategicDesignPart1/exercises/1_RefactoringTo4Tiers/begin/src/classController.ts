@@ -1,7 +1,8 @@
 import express from "express";
-import { isMissingKeys, isUUID, parseForResponse } from "./index";
+import { parseForResponse } from "./index";
 import { Errors } from "./errors";
 import { prisma } from "./database";
+import { isMissingKeys, isUUID } from "./validation";
 
 export class ClassController {
   getAssignmentsForClass = async (
