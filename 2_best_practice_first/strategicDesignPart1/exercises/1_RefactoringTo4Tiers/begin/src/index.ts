@@ -1,11 +1,11 @@
 import express from "express";
-import { StudentController } from "./studentController";
-import { ClassController } from "./classController";
-import { AssignmentController } from "./assignmentController";
+import { StudentController } from "./student/studentController";
+import { ClassController } from "./class/classController";
+import { AssignmentController } from "./assignment/assignmentController";
 import { errorHandler } from "./errorHandler";
-import { StudentService } from "./studentService";
-import { ClassService } from "./classService";
-import { AssignmentService } from "./assignmentService";
+import { StudentService } from "./student/studentService";
+import { ClassService } from "./class/classService";
+import { AssignmentService } from "./assignment/assignmentService";
 
 const cors = require("cors");
 const app = express();

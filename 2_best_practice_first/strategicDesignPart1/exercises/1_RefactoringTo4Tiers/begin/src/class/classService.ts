@@ -1,9 +1,9 @@
-import { prisma } from "./database";
+import { prisma } from "../database";
 import {
   ClassNotFoundException,
   StudentAlreadyEnrolledException,
   StudentNotFoundException,
-} from "./exceptions";
+} from "../exceptions";
 
 export class ClassService {
   async getAssignmentsForClass(id: string) {
