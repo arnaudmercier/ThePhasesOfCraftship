@@ -1,80 +1,50 @@
-import { prisma } from "../database";
 import {
   ClassNotFoundException,
   StudentAlreadyEnrolledException,
   StudentNotFoundException,
 } from "../error/exceptions";
+import { ClassDao } from "./classDao";
+import { AssignmentDao } from "../assignment/assignmentDao";
+import { StudentDao } from "../student/studentDao";
 
 export class ClassService {
-  async getAssignmentsForClass(id: string) {
-    // check if class exists
-    const cls = await prisma.class.findUnique({
-      where: {
-        id,
-      },
-    });
+  constructor(
+    private classDao: ClassDao,
+    private assignmentDao: AssignmentDao,
+    private studentDao: StudentDao
+  ) {}
 
+  async getAssignmentsForClass(id: string) {
+    const cls = await this.classDao.findById(id);
     if (!cls) {
       throw new ClassNotFoundException();
     }
-
-    return await prisma.assignment.findMany({
-      where: {
-        classId: id,
-      },
-      include: {
-        class: true,
-        studentTasks: true,
-      },
-    });
+    return await this.assignmentDao.findByClassId(id);
   }
+
   async createClasses(name: string) {
-    return await prisma.class.create({
-      data: {
-        name,
-      },
-    });
+    return await this.classDao.save(name);
   }
-  async assignStudentToClass(studentId: string, classId: string) {
-    // check if student exists
-    const student = await prisma.student.findUnique({
-      where: {
-        id: studentId,
-      },
-    });
 
+  async assignStudentToClass(studentId: string, classId: string) {
+    const student = await this.studentDao.findById(studentId);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    // check if class exists
-    const cls = await prisma.class.findUnique({
-      where: {
-        id: classId,
-      },
-    });
-
-    // check if student is already enrolled in class
-    const duplicatedClassEnrollment = await prisma.classEnrollment.findFirst({
-      where: {
-        studentId,
-        classId,
-      },
-    });
-
-    if (duplicatedClassEnrollment) {
-      throw new StudentAlreadyEnrolledException();
-    }
-
+    const cls = await this.classDao.findById(classId);
     if (!cls) {
       throw new ClassNotFoundException();
     }
 
-    return await prisma.classEnrollment.create({
-      data: {
-        studentId,
-        classId,
-      },
-    });
+    const isStudentEnrolledInClass = await this.classDao.isStudentEnrolledInClass(
+      studentId,
+      classId
+    );
+    if (isStudentEnrolledInClass) {
+      throw new StudentAlreadyEnrolledException();
+    }
+
+    return await this.classDao.enrollStudentInClass(studentId, classId);
   }
 }
