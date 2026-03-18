@@ -20,13 +20,16 @@ export function parseForResponse(data: unknown) {
   return JSON.parse(JSON.stringify(data));
 }
 
-// Register routes from controllers
 const classDao = new ClassDao(prisma);
 const assignmentDao = new AssignmentDao(prisma);
 const studentDao = new StudentDao(prisma);
+const classService = new ClassService(classDao, assignmentDao, studentDao);
+const assignmentService = new AssignmentService(assignmentDao);
+
+// Register routes from controllers
 app.use("/", new StudentController(errorHandler, new StudentService()).getRouter());
-app.use("/", new ClassController(errorHandler, new ClassService(classDao, assignmentDao, studentDao)).getRouter());
-app.use("/", new AssignmentController(errorHandler, new AssignmentService()).getRouter());
+app.use("/", new ClassController(errorHandler, classService).getRouter());
+app.use("/", new AssignmentController(errorHandler, assignmentService).getRouter());
 
 const port = process.env.PORT || 3000;
 
