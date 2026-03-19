@@ -27,7 +27,7 @@ export class ClassService {
   }
 
   async assignStudentToClass(studentId: string, classId: string) {
-    const student = await this.studentDao.findById(studentId);
+    const student = await this.studentDao.exists(studentId);
     if (!student) {
       throw new StudentNotFoundException();
     }

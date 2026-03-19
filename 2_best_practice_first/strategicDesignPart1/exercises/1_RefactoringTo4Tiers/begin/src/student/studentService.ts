@@ -1,156 +1,72 @@
 import { prisma } from "../database";
 import { AssignmentNotFoundException, StudentNotFoundException } from "../error/exceptions";
+import { StudentDao } from "./studentDao";
+import { AssignmentDao } from "../assignment/assignmentDao";
 
 export class StudentService {
+  constructor(private studentDao: StudentDao, private assignmentDao: AssignmentDao) {}
+
   async createStudent(name: string) {
     return await prisma.student.create({ data: { name } });
   }
+
   async getAllStudents() {
-    const students = await prisma.student.findMany({
-      include: {
-        classes: true,
-        assignments: true,
-        reportCards: true,
-      },
-      orderBy: {
-        name: "asc",
-      },
-    });
-    return students;
+    return await this.studentDao.findAll();
   }
+
   async getStudentById(id: string) {
-    const student = await prisma.student.findUnique({
-      where: {
-        id,
-      },
-      include: {
-        classes: true,
-        assignments: true,
-        reportCards: true,
-      },
-    });
-
+    const student = await this.studentDao.findById(id);
     if (!student) {
       throw new StudentNotFoundException();
     }
+    return student;
   }
-  async assignStudentToCAssignment(studentId: string, assignmentId: string) {
-    // check if student exists
-    const student = await prisma.student.findUnique({
-      where: {
-        id: studentId,
-      },
-    });
 
+  async assignStudentToCAssignment(studentId: string, assignmentId: string) {
+    const student = await this.studentDao.exists(studentId);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    // check if assignment exists
-    const assignment = await prisma.assignment.findUnique({
-      where: {
-        id: assignmentId,
-      },
-    });
-
+    const assignment = await this.assignmentDao.exists(assignmentId);
     if (!assignment) {
       throw new AssignmentNotFoundException();
     }
 
-    return await prisma.studentAssignment.create({
-      data: {
-        studentId,
-        assignmentId,
-      },
-    });
+    return await this.studentDao.assignStudent(studentId, assignmentId);
   }
-  async submitStudentAssignment(id: string) {
-    // check if student assignment exists
-    const studentAssignment = await prisma.studentAssignment.findUnique({
-      where: {
-        id,
-      },
-    });
 
+  async submitStudentAssignment(id: string) {
+    const studentAssignment = await this.studentDao.studentAssignmentExists(id);
+    if (!studentAssignment) {
+      throw new AssignmentNotFoundException();
+    }
+    return await this.studentDao.submitStudentAssignment(id);
+  }
+
+  async gradeStudentAssignment(id: string, grade: string) {
+    const studentAssignment = await this.studentDao.studentAssignmentExists(id);
     if (!studentAssignment) {
       throw new AssignmentNotFoundException();
     }
 
-    return await prisma.studentAssignment.update({
-      where: {
-        id,
-      },
-      data: {
-        status: "submitted",
-      },
-    });
-  }
-  async gradeStudentAssignment(id: string, grade: string) {
-    // check if student assignment exists
-    const studentAssignment = await prisma.studentAssignment.findUnique({
-      where: {
-        id,
-      },
-    });
-
-    if (!studentAssignment) {
-      throw new StudentNotFoundException();
-    }
-
-    return await prisma.studentAssignment.update({
-      where: {
-        id,
-      },
-      data: {
-        grade,
-      },
-    });
+    return await this.studentDao.gradeStudentAssignment(id, grade);
   }
   async getStudentSubmittedAssignments(id: string) {
-    // check if student exists
-    const student = await prisma.student.findUnique({
-      where: {
-        id,
-      },
-    });
-
+    const student = await this.studentDao.exists(id);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    return await prisma.studentAssignment.findMany({
-      where: {
-        studentId: id,
-        status: "submitted",
-      },
-      include: {
-        assignment: true,
-      },
-    });
+    return await this.studentDao.findStudentSubmittedAssignments(id);
   }
-  async getStudentGrades(id: string) {
-    // check if student exists
-    const student = await prisma.student.findUnique({
-      where: {
-        id,
-      },
-    });
 
+  async getStudentGrades(id: string) {
+    const student = await this.studentDao.exists(id);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    return await prisma.studentAssignment.findMany({
-      where: {
-        studentId: id,
-        status: "submitted",
-        grade: {
-          not: null,
-        },
-      },
-      include: {
-        assignment: true,
-      },
-    });
+    return await this.studentDao.findStudentGrades(id);
   }
 }

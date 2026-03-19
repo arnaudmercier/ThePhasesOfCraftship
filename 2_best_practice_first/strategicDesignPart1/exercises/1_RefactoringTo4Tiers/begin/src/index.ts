@@ -25,9 +25,10 @@ const assignmentDao = new AssignmentDao(prisma);
 const studentDao = new StudentDao(prisma);
 const classService = new ClassService(classDao, assignmentDao, studentDao);
 const assignmentService = new AssignmentService(assignmentDao);
+const studentService = new StudentService(studentDao, assignmentDao);
 
 // Register routes from controllers
-app.use("/", new StudentController(errorHandler, new StudentService()).getRouter());
+app.use("/", new StudentController(errorHandler, studentService).getRouter());
 app.use("/", new ClassController(errorHandler, classService).getRouter());
 app.use("/", new AssignmentController(errorHandler, assignmentService).getRouter());
 

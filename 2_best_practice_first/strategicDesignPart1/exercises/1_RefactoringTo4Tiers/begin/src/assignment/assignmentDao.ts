@@ -3,6 +3,14 @@ import { PrismaClient } from "@prisma/client";
 export class AssignmentDao {
   constructor(private prisma: PrismaClient) {}
 
+  async exists(id: string) {
+    return await this.prisma.assignment.findUnique({
+      where: {
+        id,
+      },
+    });
+  }
+
   async findById(id: string) {
     return await this.prisma.assignment.findUnique({
       include: {

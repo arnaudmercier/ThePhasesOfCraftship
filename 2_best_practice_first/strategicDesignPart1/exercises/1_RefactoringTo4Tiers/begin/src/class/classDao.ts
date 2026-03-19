@@ -1,5 +1,4 @@
 import { PrismaClient } from "@prisma/client";
-import { prisma } from "../database";
 
 export class ClassDao {
   constructor(private prisma: PrismaClient) {}
@@ -13,7 +12,7 @@ export class ClassDao {
   }
 
   async findById(id: string) {
-    return await prisma.class.findUnique({
+    return await this.prisma.class.findUnique({
       where: {
         id,
       },
@@ -21,7 +20,7 @@ export class ClassDao {
   }
 
   async isStudentEnrolledInClass(studentId: string, classId: string) {
-    const classEnrollment = await prisma.classEnrollment.findFirst({
+    const classEnrollment = await this.prisma.classEnrollment.findFirst({
       where: {
         studentId,
         classId,
@@ -31,7 +30,7 @@ export class ClassDao {
   }
 
   async enrollStudentInClass(studentId: string, classId: string) {
-    return await prisma.classEnrollment.create({
+    return await this.prisma.classEnrollment.create({
       data: {
         studentId,
         classId,
