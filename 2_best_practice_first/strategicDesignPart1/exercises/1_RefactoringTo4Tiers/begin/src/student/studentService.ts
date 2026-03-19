@@ -1,7 +1,7 @@
-import { prisma } from "../database";
+import { prisma } from "../database/database";
 import { AssignmentNotFoundException, StudentNotFoundException } from "../error/exceptions";
-import { StudentDao } from "./studentDao";
-import { AssignmentDao } from "../assignment/assignmentDao";
+import { StudentDao } from "../database/studentDao";
+import { AssignmentDao } from "../database/assignmentDao";
 
 export class StudentService {
   constructor(private studentDao: StudentDao, private assignmentDao: AssignmentDao) {}

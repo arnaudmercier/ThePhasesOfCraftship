@@ -6,10 +6,10 @@ import { errorHandler } from "./error/errorHandler";
 import { StudentService } from "./student/studentService";
 import { ClassService } from "./class/classService";
 import { AssignmentService } from "./assignment/assignmentService";
-import { ClassDao } from "./class/classDao";
-import { StudentDao } from "./student/studentDao";
-import { AssignmentDao } from "./assignment/assignmentDao";
-import { prisma } from "./database";
+import { ClassDao } from "./database/classDao";
+import { StudentDao } from "./database/studentDao";
+import { AssignmentDao } from "./database/assignmentDao";
+import { prisma } from "./database/database";
 
 const cors = require("cors");
 const app = express();

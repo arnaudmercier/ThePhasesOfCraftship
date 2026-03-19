@@ -3,9 +3,9 @@ import {
   StudentAlreadyEnrolledException,
   StudentNotFoundException,
 } from "../error/exceptions";
-import { ClassDao } from "./classDao";
-import { AssignmentDao } from "../assignment/assignmentDao";
-import { StudentDao } from "../student/studentDao";
+import { ClassDao } from "../database/classDao";
+import { AssignmentDao } from "../database/assignmentDao";
+import { StudentDao } from "../database/studentDao";
 
 export class ClassService {
   constructor(

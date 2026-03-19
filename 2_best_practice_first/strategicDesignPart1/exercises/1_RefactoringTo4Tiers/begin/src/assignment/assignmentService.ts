@@ -1,5 +1,5 @@
 import { AssignmentNotFoundException } from "../error/exceptions";
-import { AssignmentDao } from "./assignmentDao";
+import { AssignmentDao } from "../database/assignmentDao";
 
 export class AssignmentService {
   constructor(private assignmentDao: AssignmentDao) {}

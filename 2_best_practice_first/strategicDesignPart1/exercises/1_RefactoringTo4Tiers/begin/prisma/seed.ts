@@ -1,5 +1,5 @@
 import { Student, Class, Assignment, StudentAssignment, ReportCard, ClassGradeReport, ClassEnrollment } from "@prisma/client";
-import { prisma } from "../src/database";
+import { prisma } from "../src/database/database";
 
 
 async function seed() {
@@ -34,7 +34,7 @@ async function seed() {
     }),
   );
 
-  
+
   // Enroll students in classes and create student assignments with grades
   for (let i = 0; i < students.length; i++) {
     for (let j = 0; j < classes.length; j++) {
