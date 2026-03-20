@@ -9,13 +9,14 @@ import { AssignmentService } from "./assignment/assignmentService";
 import { ClassDao } from "./database/classDao";
 import { StudentDao } from "./database/studentDao";
 import { AssignmentDao } from "./database/assignmentDao";
-import { prisma } from "./database/database";
+import { PrismaClient } from "@prisma/client";
 
 const cors = require("cors");
 const app = express();
 app.use(express.json());
 app.use(cors());
 
+const prisma = new PrismaClient();
 const classDao = new ClassDao(prisma);
 const assignmentDao = new AssignmentDao(prisma);
 const studentDao = new StudentDao(prisma);
@@ -27,6 +28,7 @@ const studentService = new StudentService(studentDao, assignmentDao);
 app.use("/", new StudentController(errorHandler, studentService).getRouter());
 app.use("/", new ClassController(errorHandler, classService).getRouter());
 app.use("/", new AssignmentController(errorHandler, assignmentService).getRouter());
+
 
 const port = process.env.PORT || 3000;
 
