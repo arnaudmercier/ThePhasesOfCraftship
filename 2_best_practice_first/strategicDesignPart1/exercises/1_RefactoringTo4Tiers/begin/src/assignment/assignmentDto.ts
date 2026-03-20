@@ -1,4 +1,4 @@
-import { isMissingKeys, isUUID } from "../validation";
+import { isMissingKeys, isUUID } from "../utils/validation";
 import { InvalidRequestBodyException } from "../error/exceptions";
 
 export class CreateAssignmentDto {

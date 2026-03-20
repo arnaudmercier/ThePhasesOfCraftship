@@ -1,5 +1,4 @@
 import express from "express";
-import { parseForResponse } from "../index";
 import { ErrorHandler } from "../error/errorHandler";
 import catchAsync from "../error/catchAsync";
 import { StudentService } from "./studentService";
@@ -10,6 +9,7 @@ import {
   StudentAssignmentIdDto,
   StudentIdDto,
 } from "./studentDto";
+import {parseForResponse} from "../utils/response";
 
 export class StudentController {
   private router: express.Router;

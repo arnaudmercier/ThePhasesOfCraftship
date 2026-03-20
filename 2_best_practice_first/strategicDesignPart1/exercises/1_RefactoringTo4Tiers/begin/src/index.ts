@@ -16,10 +16,6 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-export function parseForResponse(data: unknown) {
-  return JSON.parse(JSON.stringify(data));
-}
-
 const classDao = new ClassDao(prisma);
 const assignmentDao = new AssignmentDao(prisma);
 const studentDao = new StudentDao(prisma);

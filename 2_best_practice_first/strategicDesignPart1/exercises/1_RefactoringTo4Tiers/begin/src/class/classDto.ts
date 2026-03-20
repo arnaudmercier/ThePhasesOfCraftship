@@ -1,5 +1,5 @@
 import { InvalidRequestBodyException } from "../error/exceptions";
-import { isMissingKeys, isUUID } from "../validation";
+import { isMissingKeys, isUUID } from "../utils/validation";
 
 export class CreateClassDto {
   private constructor(public readonly name: string) {}
