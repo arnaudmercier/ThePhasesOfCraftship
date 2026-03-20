@@ -1,11 +1,15 @@
 import express from "express";
 import { parseForResponse } from "../index";
-import { isMissingKeys, isUUID } from "../validation";
 import { ErrorHandler } from "../error/errorHandler";
 import catchAsync from "../error/catchAsync";
-import { InvalidRequestBodyException } from "../error/exceptions";
 import { StudentService } from "./studentService";
-import { AssignStudentToAssignmentDto, CreateStudentDto, GradeStudentAssignmentDto, StudentAssignmentIdDto, StudentIdDto } from "./studentDto";
+import {
+  AssignStudentToAssignmentDto,
+  CreateStudentDto,
+  GradeStudentAssignmentDto,
+  StudentAssignmentIdDto,
+  StudentIdDto,
+} from "./studentDto";
 
 export class StudentController {
   private router: express.Router;

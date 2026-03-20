@@ -1,16 +1,23 @@
 import { PrismaClient } from "@prisma/client";
+import {
+  AssignStudentToAssignmentDto,
+  CreateStudentDto,
+  GradeStudentAssignmentDto,
+  StudentAssignmentIdDto,
+  StudentIdDto,
+} from "../student/studentDto";
 
 export class StudentDao {
   constructor(private prisma: PrismaClient) {}
 
-  async create(name: string) {
-    return await this.prisma.student.create({ data: { name } });
+  async create(dto: CreateStudentDto) {
+    return await this.prisma.student.create({ data: { name: dto.name } });
   }
 
-  async findById(id: string) {
+  async findById(dto: StudentIdDto) {
     return await this.prisma.student.findUnique({
       where: {
-        id,
+        id: dto.id,
       },
       include: {
         classes: true,
@@ -20,10 +27,10 @@ export class StudentDao {
     });
   }
 
-  async exists(id: string) {
+  async exists(studentIdDto: StudentIdDto) {
     const exists = await this.prisma.student.findUnique({
       where: {
-        id: id,
+        id: studentIdDto.id,
       },
     });
     return exists !== null;
@@ -42,19 +49,19 @@ export class StudentDao {
     });
   }
 
-  async assignStudent(studentId: string, assignmentId: string) {
+  async assignStudent(dto: AssignStudentToAssignmentDto) {
     return this.prisma.studentAssignment.create({
       data: {
-        studentId,
-        assignmentId,
+        studentId: dto.studentIdDto.id,
+        assignmentId: dto.assignmentIdDto.id,
       },
     });
   }
 
-  async submitStudentAssignment(id: string) {
+  async submitStudentAssignment(dto: StudentAssignmentIdDto) {
     return this.prisma.studentAssignment.update({
       where: {
-        id,
+        id: dto.id,
       },
       data: {
         status: "submitted",
@@ -62,29 +69,29 @@ export class StudentDao {
     });
   }
 
-  async studentAssignmentExists(id: string) {
+  async studentAssignmentExists(dto: StudentAssignmentIdDto) {
     return await this.prisma.studentAssignment.findUnique({
       where: {
-        id,
+        id: dto.id,
       },
     });
   }
 
-  async gradeStudentAssignment(studentId: string, grade: string) {
+  async gradeStudentAssignment(dto: GradeStudentAssignmentDto) {
     return await this.prisma.studentAssignment.update({
       where: {
-        id: studentId,
+        id: dto.studentAssignmentIdDto.id,
       },
       data: {
-        grade,
+        grade: dto.grade,
       },
     });
   }
 
-  async findStudentSubmittedAssignments(studentId: string) {
+  async findStudentSubmittedAssignments(dto: StudentIdDto) {
     return await this.prisma.studentAssignment.findMany({
       where: {
-        studentId: studentId,
+        studentId: dto.id,
         status: "submitted",
       },
       include: {
@@ -93,10 +100,10 @@ export class StudentDao {
     });
   }
 
-  async findStudentGrades(studentId: string) {
+  async findStudentGrades(dto: StudentIdDto) {
     return await this.prisma.studentAssignment.findMany({
       where: {
-        studentId: studentId,
+        studentId: dto.id,
         status: "submitted",
         grade: {
           not: null,

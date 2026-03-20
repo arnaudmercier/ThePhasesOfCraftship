@@ -10,7 +10,7 @@ export class AssignmentService {
   }
 
   async getAssignmentById(dto: AssignmentIdDto) {
-    const assignment = await this.assignmentDao.findById(dto.id);
+    const assignment = await this.assignmentDao.findById(dto);
     if (!assignment) {
       throw new AssignmentNotFoundException();
     }

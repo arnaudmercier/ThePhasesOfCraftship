@@ -3,7 +3,7 @@ import { parseForResponse } from "../index";
 import catchAsync from "../error/catchAsync";
 import { ErrorHandler } from "../error/errorHandler";
 import { ClassService } from "./classService";
-import { AssignStudentToClassDto, ClassIdDto, CreateClassDto } from "./classDto";
+import ClassIdDto, { AssignStudentToClassDto, CreateClassDto } from "./classDto";
 
 export class ClassController {
   private router: express.Router;

@@ -14,18 +14,18 @@ export class CreateClassDto {
   }
 }
 export class AssignStudentToClassDto {
-  private constructor(public readonly studentId: string, public readonly classId: string) {}
+  private constructor(public readonly studentId: string, public readonly classIdDto: ClassIdDto) {}
 
   static create(body: unknown): AssignStudentToClassDto {
     if (isMissingKeys(body, ["studentId", "classId"])) {
       throw new InvalidRequestBodyException();
     }
 
-    const { studentId, classId } = body as { studentId: string, classId: string };
-    return new AssignStudentToClassDto(studentId, classId);
+    const { studentId, classId } = body as { studentId: string; classId: string };
+    return new AssignStudentToClassDto(studentId, ClassIdDto.create(classId));
   }
 }
-export class ClassIdDto {
+class ClassIdDto {
   private constructor(public readonly id: string) {}
 
   static create(params: unknown): ClassIdDto {
@@ -36,3 +36,5 @@ export class ClassIdDto {
     return new ClassIdDto(id);
   }
 }
+
+export default ClassIdDto;

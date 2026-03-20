@@ -1,5 +1,6 @@
 import { isMissingKeys, isUUID } from "../validation";
 import { InvalidRequestBodyException } from "../error/exceptions";
+import { AssignmentIdDto } from "../assignment/assignmentDto";
 
 export class CreateStudentDto {
   private constructor(public readonly name: string) {}
@@ -36,7 +37,10 @@ export class StudentAssignmentIdDto {
   }
 }
 export class AssignStudentToAssignmentDto {
-  private constructor(public readonly studentId: string, public readonly assignmentId: string) {}
+  private constructor(
+    public readonly studentIdDto: StudentIdDto,
+    public readonly assignmentIdDto: AssignmentIdDto
+  ) {}
 
   static create(body: unknown): AssignStudentToAssignmentDto {
     if (isMissingKeys(body, ["studentId", "assignmentId"])) {
@@ -44,11 +48,17 @@ export class AssignStudentToAssignmentDto {
     }
 
     const { studentId, assignmentId } = body as { studentId: string; assignmentId: string };
-    return new AssignStudentToAssignmentDto(studentId, assignmentId);
+    return new AssignStudentToAssignmentDto(
+      StudentIdDto.create(studentId),
+      AssignmentIdDto.create(assignmentId)
+    );
   }
 }
 export class GradeStudentAssignmentDto {
-  private constructor(public readonly studentAssignmentId: string, public readonly grade: string) {}
+  private constructor(
+    public readonly studentAssignmentIdDto: StudentAssignmentIdDto,
+    public readonly grade: string
+  ) {}
 
   static create(body: unknown): GradeStudentAssignmentDto {
     if (isMissingKeys(body, ["id", "grade"])) {
@@ -62,6 +72,6 @@ export class GradeStudentAssignmentDto {
       throw new InvalidRequestBodyException();
     }
 
-    return new GradeStudentAssignmentDto(studentAssignmentId, grade);
+    return new GradeStudentAssignmentDto(StudentAssignmentIdDto.create(studentAssignmentId), grade);
   }
 }

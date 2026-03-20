@@ -13,7 +13,7 @@ export class StudentService {
   constructor(private studentDao: StudentDao, private assignmentDao: AssignmentDao) {}
 
   async createStudent(dto: CreateStudentDto) {
-    return await this.studentDao.create(dto.name);
+    return await this.studentDao.create(dto);
   }
 
   async getAllStudents() {
@@ -21,7 +21,7 @@ export class StudentService {
   }
 
   async getStudentById(dto: StudentIdDto) {
-    const student = await this.studentDao.findById(dto.id);
+    const student = await this.studentDao.findById(dto);
     if (!student) {
       throw new StudentNotFoundException();
     }
@@ -29,53 +29,53 @@ export class StudentService {
   }
 
   async assignStudentToAssignment(dto: AssignStudentToAssignmentDto) {
-    const student = await this.studentDao.exists(dto.studentId);
+    const student = await this.studentDao.exists(dto.studentIdDto);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    const assignment = await this.assignmentDao.exists(dto.assignmentId);
+    const assignment = await this.assignmentDao.exists(dto.assignmentIdDto);
     if (!assignment) {
       throw new AssignmentNotFoundException();
     }
 
-    return await this.studentDao.assignStudent(dto.studentId, dto.assignmentId);
+    return await this.studentDao.assignStudent(dto);
   }
 
   async submitStudentAssignment(dto: StudentAssignmentIdDto) {
-    const studentAssignment = await this.studentDao.studentAssignmentExists(dto.id);
+    const studentAssignment = await this.studentDao.studentAssignmentExists(dto);
     if (!studentAssignment) {
       throw new AssignmentNotFoundException();
     }
-    return await this.studentDao.submitStudentAssignment(dto.id);
+    return await this.studentDao.submitStudentAssignment(dto);
   }
 
   async gradeStudentAssignment(dto: GradeStudentAssignmentDto) {
     const studentAssignment = await this.studentDao.studentAssignmentExists(
-      dto.studentAssignmentId
+      dto.studentAssignmentIdDto
     );
     if (!studentAssignment) {
       throw new AssignmentNotFoundException();
     }
 
-    return await this.studentDao.gradeStudentAssignment(dto.studentAssignmentId, dto.grade);
+    return await this.studentDao.gradeStudentAssignment(dto);
   }
 
   async getStudentSubmittedAssignments(dto: StudentIdDto) {
-    const student = await this.studentDao.exists(dto.id);
+    const student = await this.studentDao.exists(dto);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    return await this.studentDao.findStudentSubmittedAssignments(dto.id);
+    return await this.studentDao.findStudentSubmittedAssignments(dto);
   }
 
   async getStudentGrades(dto: StudentIdDto) {
-    const student = await this.studentDao.exists(dto.id);
+    const student = await this.studentDao.exists(dto);
     if (!student) {
       throw new StudentNotFoundException();
     }
 
-    return await this.studentDao.findStudentGrades(dto.id);
+    return await this.studentDao.findStudentGrades(dto);
   }
 }

@@ -1,33 +1,34 @@
 import { PrismaClient } from "@prisma/client";
-import { CreateAssignmentDto } from "../assignment/assignmentDto";
+import { AssignmentIdDto, CreateAssignmentDto } from "../assignment/assignmentDto";
+import ClassIdDto from "../class/classDto";
 
 export class AssignmentDao {
   constructor(private prisma: PrismaClient) {}
 
-  async exists(id: string) {
+  async exists(assignmentIdDto: AssignmentIdDto) {
     return await this.prisma.assignment.findUnique({
       where: {
-        id,
+        id: assignmentIdDto.id,
       },
     });
   }
 
-  async findById(id: string) {
+  async findById(dto: AssignmentIdDto) {
     return await this.prisma.assignment.findUnique({
       include: {
         class: true,
         studentTasks: true,
       },
       where: {
-        id,
+        id: dto.id,
       },
     });
   }
 
-  async findByClassId(classId: string) {
+  async findByClassId(dto: ClassIdDto) {
     return await this.prisma.assignment.findMany({
       where: {
-        classId: classId,
+        classId: dto.id,
       },
       include: {
         class: true,
