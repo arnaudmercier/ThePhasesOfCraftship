@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { CreateAssignmentDto } from "../assignment/assignmentDto";
 
 export class AssignmentDao {
   constructor(private prisma: PrismaClient) {}
@@ -34,11 +35,11 @@ export class AssignmentDao {
       },
     });
   }
-  async createAssignment(classId: string, title: string) {
+  async createAssignment(createAssignmentDto: CreateAssignmentDto) {
     return await this.prisma.assignment.create({
       data: {
-        classId,
-        title,
+        classId: createAssignmentDto.classId,
+        title: createAssignmentDto.title,
       },
     });
   }

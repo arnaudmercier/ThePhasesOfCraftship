@@ -14,7 +14,7 @@ export class ClassDao {
   async findById(id: string) {
     return await this.prisma.class.findUnique({
       where: {
-        id,
+        id: id,
       },
     });
   }

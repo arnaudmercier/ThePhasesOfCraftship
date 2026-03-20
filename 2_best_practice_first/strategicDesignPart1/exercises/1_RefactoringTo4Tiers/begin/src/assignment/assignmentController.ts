@@ -1,10 +1,9 @@
 import express from "express";
 import { parseForResponse } from "../index";
-import { isMissingKeys, isUUID } from "../validation";
 import catchAsync from "../error/catchAsync";
 import { ErrorHandler } from "../error/errorHandler";
-import { InvalidRequestBodyException } from "../error/exceptions";
 import { AssignmentService } from "./assignmentService";
+import { AssignmentIdDto, CreateAssignmentDto } from "./assignmentDto";
 
 export class AssignmentController {
   private router: express.Router;
@@ -25,12 +24,8 @@ export class AssignmentController {
   }
 
   createAssignment = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["classId", "title"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { classId, title } = req.body;
-    const assignment = this.assignmentService.createAssignment(classId, title);
+    const dto = CreateAssignmentDto.create(req.body);
+    const assignment = this.assignmentService.createAssignment(dto);
 
     res.status(201).json({
       error: undefined,
@@ -40,11 +35,8 @@ export class AssignmentController {
   };
 
   getAssignmentById = async (req: express.Request, res: express.Response) => {
-    const { id } = req.params;
-    if (!isUUID(id)) {
-      throw new InvalidRequestBodyException();
-    }
-    const assignment = await this.assignmentService.getAssignmentById(id);
+    const dto = AssignmentIdDto.create(req.params);
+    const assignment = await this.assignmentService.getAssignmentById(dto);
     res.status(200).json({
       error: undefined,
       data: parseForResponse(assignment),

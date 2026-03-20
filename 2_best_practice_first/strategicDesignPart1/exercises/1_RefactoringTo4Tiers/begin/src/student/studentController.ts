@@ -5,6 +5,7 @@ import { ErrorHandler } from "../error/errorHandler";
 import catchAsync from "../error/catchAsync";
 import { InvalidRequestBodyException } from "../error/exceptions";
 import { StudentService } from "./studentService";
+import { AssignStudentToAssignmentDto, CreateStudentDto, GradeStudentAssignmentDto, StudentAssignmentIdDto, StudentIdDto } from "./studentDto";
 
 export class StudentController {
   private router: express.Router;
@@ -21,7 +22,7 @@ export class StudentController {
 
   private setupRoutes() {
     this.router.post("/students", catchAsync(this.createStudent));
-    this.router.post("/student-assignments", catchAsync(this.assignStudentToCAssignment));
+    this.router.post("/student-assignments", catchAsync(this.assignStudentToAssignment));
     this.router.post("/student-assignments/submit", catchAsync(this.submitStudentAssignment));
     this.router.post("/student-assignments/grade", catchAsync(this.gradeStudentAssignment));
     this.router.get("/students", catchAsync(this.getAllStudents));
@@ -31,12 +32,8 @@ export class StudentController {
   }
 
   createStudent = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["name"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { name } = req.body;
-    const student = await this.studentService.createStudent(name);
+    const dto = CreateStudentDto.create(req.body);
+    const student = await this.studentService.createStudent(dto);
 
     res.status(201).json({
       error: undefined,
@@ -55,12 +52,8 @@ export class StudentController {
   };
 
   getStudentById = async (req: express.Request, res: express.Response) => {
-    const { id } = req.params;
-    if (!isUUID(id)) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const student = await this.studentService.getStudentById(id);
+    const dto = StudentIdDto.create(req.body);
+    const student = await this.studentService.getStudentById(dto);
     res.status(200).json({
       error: undefined,
       data: parseForResponse(student),
@@ -68,16 +61,9 @@ export class StudentController {
     });
   };
 
-  assignStudentToCAssignment = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["studentId", "assignmentId"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { studentId, assignmentId } = req.body;
-    const studentAssignment = await this.studentService.assignStudentToCAssignment(
-      studentId,
-      assignmentId
-    );
+  assignStudentToAssignment = async (req: express.Request, res: express.Response) => {
+    const dto = AssignStudentToAssignmentDto.create(req.body);
+    const studentAssignment = await this.studentService.assignStudentToAssignment(dto);
 
     res.status(201).json({
       error: undefined,
@@ -87,12 +73,8 @@ export class StudentController {
   };
 
   submitStudentAssignment = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["id"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { id } = req.body;
-    const studentAssignmentUpdated = await this.studentService.submitStudentAssignment(id);
+    const dto = StudentAssignmentIdDto.create(req.body);
+    const studentAssignmentUpdated = await this.studentService.submitStudentAssignment(dto);
 
     res.status(200).json({
       error: undefined,
@@ -102,17 +84,8 @@ export class StudentController {
   };
 
   gradeStudentAssignment = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["id", "grade"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { id, grade } = req.body;
-    // validate grade
-    if (!["A", "B", "C", "D"].includes(grade)) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const studentAssignmentUpdated = await this.studentService.gradeStudentAssignment(id, grade);
+    const dto = GradeStudentAssignmentDto.create(req.body);
+    const studentAssignmentUpdated = await this.studentService.gradeStudentAssignment(dto);
 
     res.status(200).json({
       error: undefined,
@@ -122,12 +95,8 @@ export class StudentController {
   };
 
   getStudentSubmittedAssignments = async (req: express.Request, res: express.Response) => {
-    const { id } = req.params;
-    if (!isUUID(id)) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const studentAssignments = await this.studentService.getStudentSubmittedAssignments(id);
+    const dto = StudentIdDto.create(req.body);
+    const studentAssignments = await this.studentService.getStudentSubmittedAssignments(dto);
 
     res.status(200).json({
       error: undefined,
@@ -137,12 +106,8 @@ export class StudentController {
   };
 
   getStudentGrades = async (req: express.Request, res: express.Response) => {
-    const { id } = req.params;
-    if (!isUUID(id)) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const studentAssignments = await this.studentService.getStudentGrades(id);
+    const dto = StudentIdDto.create(req.body);
+    const studentAssignments = await this.studentService.getStudentGrades(dto);
 
     res.status(200).json({
       error: undefined,

@@ -1,10 +1,9 @@
 import express from "express";
 import { parseForResponse } from "../index";
-import { isMissingKeys, isUUID } from "../validation";
 import catchAsync from "../error/catchAsync";
 import { ErrorHandler } from "../error/errorHandler";
-import { InvalidRequestBodyException } from "../error/exceptions";
 import { ClassService } from "./classService";
+import { AssignStudentToClassDto, ClassIdDto, CreateClassDto } from "./classDto";
 
 export class ClassController {
   private router: express.Router;
@@ -26,12 +25,8 @@ export class ClassController {
   }
 
   getAssignmentsForClass = async (req: express.Request, res: express.Response) => {
-    const { id } = req.params;
-    if (!isUUID(id)) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const assignments = await this.classService.getAssignmentsForClass(id);
+    const dto = ClassIdDto.create(req.params);
+    const assignments = await this.classService.getAssignmentsForClass(dto);
 
     res.status(200).json({
       error: undefined,
@@ -41,23 +36,15 @@ export class ClassController {
   };
 
   createClasses = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["name"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { name } = req.body;
-    const cls = await this.classService.createClasses(name);
+    const dto = CreateClassDto.create(req.body);
+    const cls = await this.classService.createClasses(dto);
 
     res.status(201).json({ error: undefined, data: parseForResponse(cls), success: true });
   };
 
   assignStudentToClass = async (req: express.Request, res: express.Response) => {
-    if (isMissingKeys(req.body, ["studentId", "classId"])) {
-      throw new InvalidRequestBodyException();
-    }
-
-    const { studentId, classId } = req.body;
-    const classEnrollment = await this.classService.assignStudentToClass(studentId, classId);
+    const dto = AssignStudentToClassDto.create(req.body);
+    const classEnrollment = await this.classService.assignStudentToClass(dto);
 
     res.status(201).json({
       error: undefined,

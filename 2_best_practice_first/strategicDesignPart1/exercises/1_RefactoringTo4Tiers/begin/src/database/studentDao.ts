@@ -3,6 +3,10 @@ import { PrismaClient } from "@prisma/client";
 export class StudentDao {
   constructor(private prisma: PrismaClient) {}
 
+  async create(name: string) {
+    return await this.prisma.student.create({ data: { name } });
+  }
+
   async findById(id: string) {
     return await this.prisma.student.findUnique({
       where: {

@@ -1,14 +1,16 @@
 import { AssignmentNotFoundException } from "../error/exceptions";
 import { AssignmentDao } from "../database/assignmentDao";
+import { AssignmentIdDto, CreateAssignmentDto } from "./assignmentDto";
 
 export class AssignmentService {
   constructor(private assignmentDao: AssignmentDao) {}
 
-  async createAssignment(classId: string, title: string) {
-    return await this.assignmentDao.createAssignment(classId, title);
+  async createAssignment(createAssignmentDto: CreateAssignmentDto) {
+    return await this.assignmentDao.createAssignment(createAssignmentDto);
   }
-  async getAssignmentById(id: string) {
-    const assignment = await this.assignmentDao.findById(id);
+
+  async getAssignmentById(dto: AssignmentIdDto) {
+    const assignment = await this.assignmentDao.findById(dto.id);
     if (!assignment) {
       throw new AssignmentNotFoundException();
     }
